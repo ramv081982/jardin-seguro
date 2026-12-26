@@ -105,7 +105,9 @@ const faqSchema = {
           </div>
           <div style="background: var(--linen); padding: 12px; border-radius: 12px; border: 1px solid var(--sage-line);">
             <span style="display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase;">Ubicación y luz</span>
-            <strong style="font-size: 0.9rem; text-transform: capitalize;">{plant.habitat} · {plant.lightNeed}</strong>
+            <strong style="font-size: 0.9rem;">
+              <span style="text-transform: capitalize;">{plant.habitat}</span> · {plant.lightNeed}
+            </strong>
           </div>
         </div>
       </article>

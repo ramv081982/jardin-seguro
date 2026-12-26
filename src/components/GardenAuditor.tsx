@@ -14,6 +14,7 @@ interface GardenAuditorProps {
 }
 
 const STORAGE_KEY = 'jardinseguro_auditor_v1';
+const AUDITOR_PAGE_SIZE = 12;
 
 export default function GardenAuditor({ plants }: GardenAuditorProps) {
   const [members, setMembers] = useState<MemberType[]>(['perros', 'gatos']);
@@ -23,6 +24,7 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
   ]);
   const [query, setQuery] = useState('');
   const [filterMode, setFilterMode] = useState<'all' | 'safe' | 'risk'>('all');
+  const [visibleCount, setVisibleCount] = useState<number>(AUDITOR_PAGE_SIZE);
 
   useEffect(() => {
     try {
@@ -66,6 +68,10 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
     );
   }
 
+  function applyPreset(slugs: readonly string[]) {
+    setSelectedSlugs([...slugs]);
+  }
+
   const filteredCatalog = useMemo(() => {
     return plants.filter((p) => {
       if (!matchesPlantQuery(p, query)) return false;
@@ -75,6 +81,9 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
       return true;
     });
   }, [plants, query, members, filterMode]);
+
+  const visibleCatalog = filteredCatalog.slice(0, visibleCount);
+  const remaining = Math.max(0, filteredCatalog.length - visibleCatalog.length);
 
   const selectedPlants = useMemo(
     () => selectedSlugs.map((s) => bySlug.get(s)).filter((p): p is PlantProfile => Boolean(p)),
@@ -87,10 +96,21 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
     audit.overallStatus === 'empty'
       ? 'Añade las plantas de tu hogar'
       : audit.overallStatus === 'safe'
-        ? 'Tu jardín es seguro para tu hogar'
+        ? 'Tu jardín es 100% seguro'
         : audit.overallStatus === 'caution'
           ? 'Precaución leve detectada'
           : 'Riesgo toxicológico activo';
+
+  const ringStroke =
+    audit.overallStatus === 'safe'
+      ? '#166534'
+      : audit.overallStatus === 'caution'
+        ? '#B45309'
+        : audit.overallStatus === 'danger'
+          ? '#B42318'
+          : '#94A3B8';
+
+  const ringDash = audit.totalSelected === 0 ? 0 : (audit.scorePercent / 100) * 163.36;
 
   function swapPlant(oldSlug: string, newSlug: string) {
     setSelectedSlugs((prev) => {
@@ -101,10 +121,10 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
 
   return (
     <div>
-      {/* Top Household Profile & Search Ribbon */}
+      {/* Top Household Profile, Presets & Search Ribbon */}
       <div className="auditor-ribbon">
         <div>
-          <span style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, color: 'var(--ink-muted)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <span style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, color: 'var(--ink-muted)', marginBottom: '6px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             1. ¿Quién vive en tu casa?
           </span>
           <div className="member-toggle-group" role="group" aria-label="Perfil del hogar">
@@ -125,22 +145,27 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', flex: '1 1 280px', justifyContent: 'flex-end' }}>
+        <div className="atlas-select-group" style={{ flex: '1 1 320px', justifyContent: 'flex-end' }}>
           <input
             type="search"
-            className="spotlight-input"
-            style={{ maxWidth: '300px', padding: '10px 14px', fontSize: '0.88rem' }}
-            placeholder="Filtrar planta o apodo..."
+            className="spotlight-input atlas-search-input"
+            style={{ padding: '10px 14px', fontSize: '0.88rem' }}
+            placeholder="Buscar entre las 100 plantas..."
             aria-label="Filtrar plantas en el auditor"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setVisibleCount(AUDITOR_PAGE_SIZE);
+            }}
           />
           <select
             aria-label="Filtrar por nivel de riesgo"
-            className="spotlight-input"
-            style={{ width: 'auto', padding: '10px 12px', fontSize: '0.86rem' }}
+            className="spotlight-input atlas-select"
             value={filterMode}
-            onChange={(e) => setFilterMode(e.target.value as 'all' | 'safe' | 'risk')}
+            onChange={(e) => {
+              setFilterMode(e.target.value as 'all' | 'safe' | 'risk');
+              setVisibleCount(AUDITOR_PAGE_SIZE);
+            }}
           >
             <option value="all">Todas ({plants.length})</option>
             <option value="safe">Solo seguras</option>
@@ -149,13 +174,39 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
         </div>
       </div>
 
+      {/* Quick Presets Row */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', marginBottom: '18px' }}>
+        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-muted)' }}>Ejemplos rápidos:</span>
+        <button
+          type="button"
+          className="preset-chip"
+          onClick={() => applyPreset(['poto-telefono', 'monstera-costilla-de-adan', 'lirio-asiatico'])}
+        >
+          Sala común con riesgo (3)
+        </button>
+        <button
+          type="button"
+          className="preset-chip"
+          onClick={() => applyPreset(['calathea-orbifolia', 'cinta-mala-madre', 'palma-areca', 'helecho-de-boston'])}
+        >
+          Hogar 100% Pet-Safe (4)
+        </button>
+        <button
+          type="button"
+          className="preset-chip"
+          onClick={() => applyPreset(['cica-palma-sagu', 'adelfa-laurel-de-flor', 'romero', 'albahaca'])}
+        >
+          Patio exterior mixto (4)
+        </button>
+      </div>
+
       {/* Split-Pane Workbench */}
       <div className="auditor-shell">
         {/* Left: Botanical Picker Catalog */}
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
             <strong style={{ fontSize: '0.94rem', color: 'var(--forest)' }}>
-              2. Marca las plantas que tienes o quieres comprar ({filteredCatalog.length})
+              2. Selecciona tus plantas ({visibleCatalog.length} de {filteredCatalog.length})
             </strong>
             {selectedSlugs.length > 0 && (
               <button
@@ -163,13 +214,13 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                 onClick={() => setSelectedSlugs([])}
                 style={{ border: 0, background: 'transparent', color: 'var(--clay)', fontWeight: 700, fontSize: '0.82rem', cursor: 'pointer' }}
               >
-                Limpiar selección
+                Limpiar selección ({selectedSlugs.length})
               </button>
             )}
           </div>
 
           <div className="auditor-catalog-grid">
-            {filteredCatalog.map((plant) => {
+            {visibleCatalog.map((plant) => {
               const picked = selectedSlugs.includes(plant.slug);
               const worst: SafetyLevel = getWorstSafetyForHousehold(plant, members);
               return (
@@ -178,8 +229,10 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
                       <BotanicalPlateSvg plant={plant} size={40} />
                       <div style={{ minWidth: 0 }}>
-                        <strong style={{ display: 'block', fontSize: '0.95rem', color: 'var(--forest)' }}>
-                          {plant.commonName}
+                        <strong style={{ display: 'block', fontSize: '0.94rem', color: 'var(--forest)' }}>
+                          <a href={`/plantas/${plant.slug}/`} className="plant-title-link">
+                            {plant.commonName}
+                          </a>
                         </strong>
                         <span className="plant-sci mono">{plant.scientificName}</span>
                       </div>
@@ -211,31 +264,90 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
               );
             })}
           </div>
+
+          {remaining > 0 && (
+            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px', gap: '10px', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="btn-forest btn-sm"
+                onClick={() => setVisibleCount((prev) => prev + AUDITOR_PAGE_SIZE)}
+              >
+                Ver más plantas ({Math.min(AUDITOR_PAGE_SIZE, remaining)} de {remaining} restantes) ↓
+              </button>
+              <button
+                type="button"
+                className="btn-linen btn-sm"
+                onClick={() => setVisibleCount(filteredCatalog.length)}
+              >
+                Ver todas ({filteredCatalog.length})
+              </button>
+            </div>
+          )}
         </div>
 
-        {/* Right: Sticky Live Safety Report */}
+        {/* Right: Sticky Live Safety Report Dashboard */}
         <aside className="auditor-report" aria-live="polite">
           <div className={`gauge-banner is-${audit.overallStatus}`}>
             <div>
-              <span style={{ display: 'block', fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+              <span style={{ display: 'block', fontSize: '0.7rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                 Semáforo del Hogar
               </span>
               <strong style={{ fontSize: '1.08rem', display: 'block', marginTop: '2px' }}>{statusHeadline}</strong>
-              <span style={{ fontSize: '0.8rem' }}>
-                {audit.totalSelected} plantas · {audit.safeCount} seguras · {audit.flaggedPlants.length} con alerta
+              <span style={{ fontSize: '0.78rem' }}>
+                {audit.totalSelected} seleccionadas · {audit.safeCount} seguras · {audit.flaggedPlants.length} con alerta
               </span>
             </div>
-            <div style={{ textAlign: 'right' }}>
-              <div className="gauge-score">{audit.totalSelected === 0 ? '—' : `${audit.scorePercent}%`}</div>
-              <span style={{ display: 'block', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', opacity: 0.85 }}>
-                Índice de seguridad
-              </span>
+
+            <div className="auditor-ring-wrap" aria-label={`Índice de seguridad ${audit.scorePercent}%`}>
+              <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(23,41,32,0.12)" strokeWidth="5.5" />
+                <circle
+                  cx="32"
+                  cy="32"
+                  r="26"
+                  fill="none"
+                  stroke={ringStroke}
+                  strokeWidth="5.5"
+                  strokeDasharray={`${ringDash} 163.36`}
+                  strokeLinecap="round"
+                  transform="rotate(-90 32 32)"
+                />
+              </svg>
+              <div className="auditor-ring-text">
+                <strong>{audit.totalSelected === 0 ? '—' : `${audit.scorePercent}%`}</strong>
+                <span>Seguridad</span>
+              </div>
             </div>
           </div>
 
+          {/* Selected Plants Quick Chips (remove in 1 click) */}
+          {selectedPlants.length > 0 && (
+            <div>
+              <span style={{ display: 'block', fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', color: 'var(--ink-muted)', marginBottom: '6px' }}>
+                Plantas en tu lista ({selectedPlants.length})
+              </span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                {selectedPlants.map((sp) => {
+                  const lvl = getWorstSafetyForHousehold(sp, members);
+                  return (
+                    <button
+                      key={sp.slug}
+                      type="button"
+                      className={`selected-tag is-${lvl}`}
+                      title="Quitar de mi jardín"
+                      onClick={() => togglePlant(sp.slug)}
+                    >
+                      {sp.commonName} <span aria-hidden="true">×</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {audit.flaggedPlants.length > 0 ? (
-            <div style={{ display: 'grid', gap: '12px' }}>
-              <strong style={{ fontSize: '0.9rem', color: 'var(--forest)' }}>
+            <div style={{ display: 'grid', gap: '10px', maxHeight: '280px', overflowY: 'auto', paddingRight: '4px' }}>
+              <strong style={{ fontSize: '0.88rem', color: 'var(--forest)' }}>
                 Reemplazos seguros recomendados
               </strong>
               {audit.flaggedPlants.map(({ plant, worstLevel, affectedMembers }) => {
@@ -248,20 +360,20 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                   <div
                     key={plant.slug}
                     style={{
-                      padding: '12px',
+                      padding: '11px',
                       borderRadius: '14px',
                       background: 'var(--linen)',
                       border: '1px solid var(--sage-line)',
                       display: 'grid',
-                      gap: '8px',
+                      gap: '6px',
                     }}
                   >
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                      <strong style={{ fontSize: '0.88rem' }}>{plant.commonName}</strong>
+                      <strong style={{ fontSize: '0.86rem' }}>{plant.commonName}</strong>
                       <span className={`safety-pill is-${worstLevel}`}>{SAFETY_LABELS[worstLevel]}</span>
                     </div>
-                    <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--ink-muted)' }}>
-                      Afecta a: <strong>{affectedMembers.map((m) => MEMBER_LABELS[m]).join(', ')}</strong>. Principio:{' '}
+                    <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--ink-muted)' }}>
+                      Afecta a: <strong>{affectedMembers.map((m) => MEMBER_LABELS[m]).join(', ')}</strong> ·{' '}
                       {plant.toxicPrinciple}.
                     </p>
                     {swaps.length > 0 && (
@@ -277,7 +389,7 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                               color: 'var(--safe-fg)',
                               borderRadius: '999px',
                               padding: '4px 10px',
-                              fontSize: '0.74rem',
+                              fontSize: '0.73rem',
                               fontWeight: 700,
                               cursor: 'pointer',
                             }}
@@ -292,23 +404,23 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
               })}
             </div>
           ) : audit.totalSelected > 0 ? (
-            <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--safe-fg)' }}>
+            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--safe-fg)' }}>
               Excelente: ninguna de las {audit.totalSelected} plantas seleccionadas figura como tóxica para{' '}
               <strong>{members.map((m) => MEMBER_LABELS[m]).join(', ')}</strong> según la ASPCA.
             </p>
           ) : (
-            <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--ink-muted)' }}>
-              Selecciona las plantas de tu sala, balcón o patio en la columna izquierda para calcular tu índice de
-              seguridad en tiempo real. Tu lista se guarda solo en tu navegador.
+            <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+              Marca las plantas de tu sala, balcón o patio (o prueba un ejemplo rápido arriba) para calcular tu índice
+              de seguridad en tiempo real.
             </p>
           )}
 
-          <div style={{ borderTop: '1px solid var(--sage-line)', paddingTop: '14px', display: 'grid', gap: '8px' }}>
+          <div style={{ borderTop: '1px solid var(--sage-line)', paddingTop: '12px', display: 'grid', gap: '8px' }}>
             <a href="/urgencias/" className="btn-clay btn-sm" style={{ width: '100%' }}>
-              ¿Ingestión reciente? Ver protocolo de urgencias →
+              Protocolo de urgencias veterinarias →
             </a>
             <a href="/seguridad-exterior/" className="btn-linen btn-sm" style={{ width: '100%' }}>
-              Checklist de vallas, piscinas y productos pet-safe
+              Guía de vallas, piscinas y productos pet-safe
             </a>
           </div>
         </aside>
