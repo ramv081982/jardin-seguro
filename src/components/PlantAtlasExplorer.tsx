@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { HabitatType, MemberType, PlantProfile } from '../types/plant';
 import { getWorstSafetyForHousehold, matchesPlantQuery, MEMBER_LABELS, SAFETY_LABELS } from '../lib/safetyEngine';
+import BotanicalPlateSvg from './BotanicalPlateSvg';
 
 interface PlantAtlasExplorerProps {
   readonly plants: readonly PlantProfile[];
@@ -87,9 +88,12 @@ export default function PlantAtlasExplorer({ plants }: PlantAtlasExplorerProps) 
           return (
             <article key={plant.slug} className="plant-card">
               <div className="plant-card-head">
-                <div>
-                  <h3 style={{ fontSize: '1.14rem', marginBottom: '2px' }}>{plant.commonName}</h3>
-                  <span className="plant-sci mono">{plant.scientificName}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0 }}>
+                  <BotanicalPlateSvg plant={plant} size={44} />
+                  <div style={{ minWidth: 0 }}>
+                    <h3 style={{ fontSize: '1.1rem', marginBottom: '2px' }}>{plant.commonName}</h3>
+                    <span className="plant-sci mono">{plant.scientificName}</span>
+                  </div>
                 </div>
                 <span className={`safety-pill is-${worst}`}>{SAFETY_LABELS[worst]}</span>
               </div>

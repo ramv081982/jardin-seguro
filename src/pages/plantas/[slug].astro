@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BotanicalPlateSvg from '../../components/BotanicalPlateSvg';
 import { ALL_PLANTS, getPlantsBySlugs } from '../../data/plants';
 import { getWorstSafetyForHousehold, MEMBER_LABELS, SAFETY_LABELS } from '../../lib/safetyEngine';
 import type { PlantProfile } from '../../types/plant';
@@ -55,13 +56,16 @@ const faqSchema = {
       </p>
 
       <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
-        <div>
-          <h1 style="font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom: 6px;">
-            {plant.commonName}
-          </h1>
-          <p class="mono" style="margin: 0; font-size: 0.94rem; color: var(--ink-muted); font-style: italic;">
-            {plant.scientificName} · Familia {plant.family}
-          </p>
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <BotanicalPlateSvg plant={plant} size={60} />
+          <div>
+            <h1 style="font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom: 6px;">
+              {plant.commonName}
+            </h1>
+            <p class="mono" style="margin: 0; font-size: 0.94rem; color: var(--ink-muted); font-style: italic;">
+              {plant.scientificName} · Familia {plant.family}
+            </p>
+          </div>
         </div>
         <span class={`safety-pill is-${worst}`} style="font-size: 0.86rem; padding: 7px 14px;">
           Nivel general: {SAFETY_LABELS[worst]}

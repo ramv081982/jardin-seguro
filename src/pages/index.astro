@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlantSpotlightSearch from '../components/PlantSpotlightSearch';
+import BotanicalPlateSvg from '../components/BotanicalPlateSvg';
 import { ALL_PLANTS } from '../data/plants';
 import { TOXIC_PLANTS } from '../data/plantsToxic';
 import { SAFE_PLANTS } from '../data/plantsSafe';
@@ -71,9 +72,12 @@ const websiteSchema = {
         {highAlert.map((plant) => (
           <article class="plant-card">
             <div class="plant-card-head">
-              <div>
-                <h3 style="font-size: 1.18rem; margin-bottom: 2px;">{plant.commonName}</h3>
-                <span class="plant-sci mono">{plant.scientificName}</span>
+              <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                <BotanicalPlateSvg plant={plant} size={44} />
+                <div style="min-width: 0;">
+                  <h3 style="font-size: 1.12rem; margin-bottom: 2px;">{plant.commonName}</h3>
+                  <span class="plant-sci mono">{plant.scientificName}</span>
+                </div>
               </div>
               <span class="safety-pill is-lethal">Peligro grave</span>
             </div>
@@ -110,9 +114,12 @@ const websiteSchema = {
         {topSafe.map((plant) => (
           <article class="plant-card">
             <div class="plant-card-head">
-              <div>
-                <h3 style="font-size: 1.12rem; margin-bottom: 2px;">{plant.commonName}</h3>
-                <span class="plant-sci mono">{plant.scientificName}</span>
+              <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                <BotanicalPlateSvg plant={plant} size={44} />
+                <div style="min-width: 0;">
+                  <h3 style="font-size: 1.08rem; margin-bottom: 2px;">{plant.commonName}</h3>
+                  <span class="plant-sci mono">{plant.scientificName}</span>
+                </div>
               </div>
               <span class="safety-pill is-safe">Segura</span>
             </div>
@@ -126,27 +133,45 @@ const websiteSchema = {
     </div>
   </section>
 
-  {/* Two High-Value Pillars: Auditor + Outdoor Safety */}
+  {/* Two High-Value Pillars with Real Editorial Photography */}
   <section class="herb-section herb-section-alt">
-    <div class="herb-container herb-grid-2">
-      <article class="plant-card" style="background: var(--forest); color: #FAF8F3; border-color: var(--forest);">
-        <span class="safety-pill is-safe" style="align-self: flex-start;">Herramienta Gratuita</span>
-        <h2 style="color: #FAF8F3; margin-bottom: 6px;">Auditor de Jardín Seguro</h2>
-        <p style="color: #C8D5CD; margin: 0 0 12px;">
-          Selecciona si convives con perros, gatos o niños pequeños, marca las plantas de tu hogar y obtén un semáforo
-          de riesgo en tiempo real con reemplazos seguros en un clic.
-        </p>
-        <a href="/auditor/" class="btn-clay" style="align-self: flex-start;">Auditar mi hogar ahora →</a>
+    <div class="herb-container" style="display: grid; gap: 28px;">
+      <article class="editorial-photo-banner">
+        <img
+          src="/images/hero-botanical-home.jpg"
+          alt="Sala luminosa con perro, gato y plantas de interior seguras como Calathea y Helecho de Boston"
+          width="960"
+          height="540"
+          loading="lazy"
+        />
+        <div class="editorial-photo-copy">
+          <span class="safety-pill is-safe" style="align-self: flex-start;">Herramienta Gratuita · Sin Registro</span>
+          <h2 style="margin: 0;">Auditor de Jardín Seguro</h2>
+          <p style="color: var(--ink-muted); margin: 0; font-size: 0.94rem;">
+            Selecciona si convives con perros, gatos o niños pequeños, marca las plantas de tu hogar y obtén tu
+            <strong>Índice de seguridad</strong> en tiempo real con reemplazos botánicos seguros en un clic.
+          </p>
+          <a href="/auditor/" class="btn-clay" style="align-self: flex-start; margin-top: 4px;">Auditar mi hogar ahora →</a>
+        </div>
       </article>
 
-      <article class="plant-card">
-        <span class="safety-pill is-caution" style="align-self: flex-start;">Prevención Física Exterior</span>
-        <h2 style="margin-bottom: 6px;">Seguridad de Patios, Piscinas y Fertilizantes</h2>
-        <p style="color: var(--ink-muted); margin: 0 0 12px;">
-          Guía técnica de vallas desmontables para piscinas, alarmas de inmersión, cercos anti-escape y fertilizantes
-          seguros para jardines con niños y mascotas.
-        </p>
-        <a href="/seguridad-exterior/" class="btn-forest" style="align-self: flex-start;">Ver guía de patio seguro →</a>
+      <article class="editorial-photo-banner">
+        <div class="editorial-photo-copy">
+          <span class="safety-pill is-caution" style="align-self: flex-start;">Prevención Física Exterior</span>
+          <h2 style="margin: 0;">Patios, Piscinas y Fertilizantes Pet-Safe</h2>
+          <p style="color: var(--ink-muted); margin: 0; font-size: 0.94rem;">
+            Guía técnica de vallas desmontables para piscinas, alarmas de inmersión, cercos anti-escape y fertilizantes
+            sin tóxicos para jardines familiares con niños y mascotas.
+          </p>
+          <a href="/seguridad-exterior/" class="btn-forest" style="align-self: flex-start; margin-top: 4px;">Ver guía de patio seguro →</a>
+        </div>
+        <img
+          src="/images/outdoor-safe-yard.jpg"
+          alt="Patio familiar con piscina protegida por valla de seguridad desmontable y perro descansando en el césped"
+          width="960"
+          height="540"
+          loading="lazy"
+        />
       </article>
     </div>
   </section>

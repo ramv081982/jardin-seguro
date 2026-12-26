@@ -7,6 +7,7 @@ import {
   MEMBER_LABELS,
   SAFETY_LABELS,
 } from '../lib/safetyEngine';
+import BotanicalPlateSvg from './BotanicalPlateSvg';
 
 interface GardenAuditorProps {
   readonly plants: readonly PlantProfile[];
@@ -174,11 +175,14 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
               return (
                 <article key={plant.slug} className={`auditor-item ${picked ? 'is-picked' : ''}`}>
                   <div className="plant-card-head">
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '0.96rem', color: 'var(--forest)' }}>
-                        {plant.commonName}
-                      </strong>
-                      <span className="plant-sci mono">{plant.scientificName}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                      <BotanicalPlateSvg plant={plant} size={40} />
+                      <div style={{ minWidth: 0 }}>
+                        <strong style={{ display: 'block', fontSize: '0.95rem', color: 'var(--forest)' }}>
+                          {plant.commonName}
+                        </strong>
+                        <span className="plant-sci mono">{plant.scientificName}</span>
+                      </div>
                     </div>
                     <span className={`safety-pill is-${worst}`}>{SAFETY_LABELS[worst]}</span>
                   </div>
@@ -221,7 +225,12 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                 {audit.totalSelected} plantas · {audit.safeCount} seguras · {audit.flaggedPlants.length} con alerta
               </span>
             </div>
-            <div className="gauge-score">{audit.totalSelected === 0 ? '—' : `${audit.scorePercent}%`}</div>
+            <div style={{ textAlign: 'right' }}>
+              <div className="gauge-score">{audit.totalSelected === 0 ? '—' : `${audit.scorePercent}%`}</div>
+              <span style={{ display: 'block', fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', opacity: 0.85 }}>
+                Índice de seguridad
+              </span>
+            </div>
           </div>
 
           {audit.flaggedPlants.length > 0 ? (

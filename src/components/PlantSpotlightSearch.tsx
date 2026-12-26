@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import type { PlantProfile } from '../types/plant';
 import { getWorstSafetyForHousehold, matchesPlantQuery, SAFETY_LABELS } from '../lib/safetyEngine';
+import BotanicalPlateSvg from './BotanicalPlateSvg';
 
 interface PlantSpotlightSearchProps {
   readonly plants: readonly PlantProfile[];
@@ -28,7 +29,7 @@ export default function PlantSpotlightSearch({ plants }: PlantSpotlightSearchPro
       <input
         type="search"
         className="spotlight-input"
-        placeholder="Escribe una planta (ej. Poto, Lirio, Sábila, Monstera, Cica)..."
+        placeholder="Buscar planta (Poto, Lirio, Sábila, Calathea)..."
         aria-label="Buscar planta en el atlas toxicológico"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
@@ -67,9 +68,12 @@ export default function PlantSpotlightSearch({ plants }: PlantSpotlightSearchPro
             const worst = getWorstSafetyForHousehold(p, ['perros', 'gatos', 'ninos']);
             return (
               <a key={p.slug} href={`/plantas/${p.slug}/`} className="spotlight-row">
-                <div style={{ minWidth: 0 }}>
-                  <strong style={{ display: 'block', fontSize: '0.9rem', color: 'var(--forest)' }}>{p.commonName}</strong>
-                  <span className="plant-sci mono">{p.scientificName}</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
+                  <BotanicalPlateSvg plant={p} size={36} />
+                  <div style={{ minWidth: 0 }}>
+                    <strong style={{ display: 'block', fontSize: '0.9rem', color: 'var(--forest)' }}>{p.commonName}</strong>
+                    <span className="plant-sci mono">{p.scientificName}</span>
+                  </div>
                 </div>
                 <span className={`safety-pill is-${worst}`}>{SAFETY_LABELS[worst]}</span>
               </a>
