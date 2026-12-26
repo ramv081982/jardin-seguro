@@ -1,16 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { ALL_PLANTS, getPlantBySlug } from '../src/data/plants';
-import { TOXIC_PLANTS } from '../src/data/plantsToxic';
-import { SAFE_PLANTS } from '../src/data/plantsSafe';
+import { ALL_PLANTS, ALL_SAFE_PLANTS, ALL_TOXIC_PLANTS, getPlantBySlug } from '../src/data/plants';
 import { evaluateGarden, matchesPlantQuery } from '../src/lib/safetyEngine';
 
 describe('JardínSeguro Botanical Toxicology Integrity', () => {
-  it('contains 40 unique ASPCA-verified plants (20 toxic/caution + 20 safe)', () => {
-    expect(TOXIC_PLANTS.length).toBe(20);
-    expect(SAFE_PLANTS.length).toBe(20);
-    expect(ALL_PLANTS.length).toBe(40);
+  it('contains 100 unique ASPCA-verified plants (50 toxic/caution + 50 safe)', () => {
+    expect(ALL_TOXIC_PLANTS.length).toBe(50);
+    expect(ALL_SAFE_PLANTS.length).toBe(50);
+    expect(ALL_PLANTS.length).toBe(100);
     const slugs = new Set(ALL_PLANTS.map((p) => p.slug));
-    expect(slugs.size).toBe(40);
+    expect(slugs.size).toBe(100);
 
     for (const p of ALL_PLANTS) {
       expect(p.sourceUrl.startsWith('https://')).toBe(true);

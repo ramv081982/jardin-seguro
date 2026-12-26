@@ -2,16 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PlantSpotlightSearch from '../components/PlantSpotlightSearch';
 import BotanicalPlateSvg from '../components/BotanicalPlateSvg';
-import { ALL_PLANTS } from '../data/plants';
-import { TOXIC_PLANTS } from '../data/plantsToxic';
-import { SAFE_PLANTS } from '../data/plantsSafe';
+import { ALL_PLANTS, ALL_SAFE_PLANTS, ALL_TOXIC_PLANTS } from '../data/plants';
 import { SAFETY_LABELS } from '../lib/safetyEngine';
 
-const highAlert = TOXIC_PLANTS.filter(
+const highAlert = ALL_TOXIC_PLANTS.filter(
   (p) => p.toxicity.gatos === 'lethal' || p.toxicity.perros === 'lethal',
 ).slice(0, 3);
 
-const topSafe = SAFE_PLANTS.slice(0, 6);
+const topSafe = ALL_SAFE_PLANTS.slice(0, 6);
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -26,7 +24,7 @@ const websiteSchema = {
 
 <BaseLayout
   title="JardínSeguro | Plantas Tóxicas y Seguras para Perros, Gatos y Niños"
-  description="Verifica en segundos si una planta es tóxica o segura para tu perro, gato o bebé. Atlas en español con 40 fichas verificadas con la ASPCA y auditor interactivo de jardín."
+  description={`Verifica en segundos si una planta es tóxica o segura para tu perro, gato o bebé. Atlas en español con ${ALL_PLANTS.length} fichas verificadas con la ASPCA y auditor interactivo de jardín.`}
   jsonLd={websiteSchema}
 >
   {/* Editorial Botanical Hero */}
@@ -34,7 +32,7 @@ const websiteSchema = {
     <div class="herb-container herb-hero-grid">
       <div>
         <span class="herb-kicker">
-          🌿 Verificado con ASPCA Animal Poison Control · 40 fichas botánicas
+          🌿 Verificado con ASPCA Animal Poison Control · {ALL_PLANTS.length} fichas botánicas
         </span>
         <h1>
           Descubre en segundos si tus plantas son seguras para tus mascotas y tus hijos.
@@ -45,7 +43,7 @@ const websiteSchema = {
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px;">
           <a href="/auditor/" class="btn-clay">Abrir Auditor de Jardín →</a>
-          <a href="/plantas/" class="btn-linen">Explorar las 40 plantas</a>
+          <a href="/plantas/" class="btn-linen">Explorar las {ALL_PLANTS.length} plantas</a>
         </div>
       </div>
 
@@ -107,7 +105,7 @@ const websiteSchema = {
             Alternativas decorativas de interior y jardín aprobadas como no tóxicas para perros, gatos y niños.
           </p>
         </div>
-        <a href="/plantas/" class="btn-forest btn-sm">Ver las 20 plantas seguras →</a>
+        <a href="/plantas/" class="btn-forest btn-sm">Ver las {ALL_SAFE_PLANTS.length} plantas seguras →</a>
       </div>
 
       <div class="herb-grid-3">
