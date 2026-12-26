@@ -9,6 +9,7 @@ import {
   SAFETY_LABELS,
 } from '../lib/safetyEngine';
 import BotanicalPlateSvg from './BotanicalPlateSvg';
+import { getPlantPhoto } from '../data/plantImages';
 
 interface PlantAtlasExplorerProps {
   readonly plants: readonly PlantProfile[];
@@ -184,6 +185,18 @@ export default function PlantAtlasExplorer({ plants }: PlantAtlasExplorerProps) 
 
             return (
               <article key={plant.slug} className="plant-card">
+                {getPlantPhoto(plant.slug) && (
+                  <a href={`/plantas/${plant.slug}/`} className="plant-card-thumb" aria-label={`Ver ficha de ${plant.commonName}`}>
+                    <img
+                      src={getPlantPhoto(plant.slug)!.url}
+                      alt={`${plant.commonName} (${plant.scientificName})`}
+                      width="400"
+                      height="200"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                )}
                 <div className="plant-card-head">
                   <div style={{ display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0 }}>
                     <BotanicalPlateSvg plant={plant} size={44} />

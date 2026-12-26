@@ -10,6 +10,7 @@ import {
   SAFETY_LABELS,
 } from '../lib/safetyEngine';
 import BotanicalPlateSvg from './BotanicalPlateSvg';
+import { getPlantPhoto } from '../data/plantImages';
 
 interface GardenAuditorProps {
   readonly plants: readonly PlantProfile[];
@@ -463,7 +464,19 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                       <article key={plant.slug} className={`js-plant-tile ${picked ? 'is-picked' : ''}`}>
                         <div className="plant-card-head">
                           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0 }}>
-                            <BotanicalPlateSvg plant={plant} size={38} />
+                            {getPlantPhoto(plant.slug) ? (
+                              <img
+                                src={getPlantPhoto(plant.slug)!.url}
+                                alt={plant.commonName}
+                                width="44"
+                                height="44"
+                                loading="lazy"
+                                decoding="async"
+                                className="js-tile-thumb"
+                              />
+                            ) : (
+                              <BotanicalPlateSvg plant={plant} size={38} />
+                            )}
                             <div style={{ minWidth: 0 }}>
                               <strong style={{ display: 'block', fontSize: '0.92rem', color: 'var(--forest)' }}>
                                 <a href={`/plantas/${plant.slug}/`} className="plant-title-link">

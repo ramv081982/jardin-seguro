@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BotanicalPlateSvg from '../../components/BotanicalPlateSvg';
 import { ALL_PLANTS, getPlantsBySlugs } from '../../data/plants';
+import { getPlantPhoto } from '../../data/plantImages';
 import { getWorstSafetyForHousehold, MEMBER_LABELS, SAFETY_LABELS } from '../../lib/safetyEngine';
 import type { PlantProfile } from '../../types/plant';
 
@@ -19,6 +20,7 @@ interface Props {
 const { plant } = Astro.props;
 const worst = getWorstSafetyForHousehold(plant, ['perros', 'gatos', 'ninos']);
 const alternatives = getPlantsBySlugs(plant.safeAlternatives);
+const photo = getPlantPhoto(plant.slug);
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -80,6 +82,28 @@ const faqSchema = {
 
   <section class="herb-section" style="padding-top: 8px;">
     <div class="herb-container" style="max-width: 960px; display: grid; gap: 22px;">
+      {/* Verified Botanical Photograph */}
+      {photo && (
+        <figure class="dossier-photo-frame">
+          <img
+            src={photo.url}
+            alt={`Fotografía botánica de ${plant.commonName} (${plant.scientificName})`}
+            width="960"
+            height="460"
+            loading="eager"
+            decoding="async"
+          />
+          <figcaption>
+            <span>
+              <strong>{plant.commonName}</strong> (<em class="mono">{plant.scientificName}</em>)
+            </span>
+            <a href={photo.pageUrl} target="_blank" rel="noopener noreferrer">
+              Foto: {photo.credit} ↗
+            </a>
+          </figcaption>
+        </figure>
+      )}
+
       {/* Clinical Traffic-Light Matrix */}
       <div class="herb-grid-3">
         {(['perros', 'gatos', 'ninos'] as const).map((m) => (

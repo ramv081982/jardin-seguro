@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_PLANTS, ALL_SAFE_PLANTS, ALL_TOXIC_PLANTS, getPlantBySlug } from '../src/data/plants';
+import { getPlantPhoto } from '../src/data/plantImages';
 import { evaluateGarden, getPlantCategory, matchesPlantQuery, PLANT_CATEGORIES } from '../src/lib/safetyEngine';
 
 describe('JardínSeguro Botanical Toxicology Integrity', () => {
@@ -22,6 +23,7 @@ describe('JardínSeguro Botanical Toxicology Integrity', () => {
 
     for (const p of ALL_PLANTS) {
       expect(p.sourceUrl.startsWith('https://')).toBe(true);
+      expect(getPlantPhoto(p.slug)?.url.startsWith('https://')).toBe(true);
       expect(p.scientificName.length).toBeGreaterThan(3);
       expect(p.symptoms.length).toBeGreaterThanOrEqual(1);
       for (const altSlug of p.safeAlternatives) {
