@@ -336,7 +336,7 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                     />
                   </svg>
                   <div className="js-big-ring-val">
-                    <strong>{audit.totalSelected === 0 ? '—' : `${audit.scorePercent}%`}</strong>
+                    <strong>{audit.totalSelected === 0 ? '--' : `${audit.scorePercent}%`}</strong>
                     <span>Seguridad</span>
                   </div>
                 </div>
