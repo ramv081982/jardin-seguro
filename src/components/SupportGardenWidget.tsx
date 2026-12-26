@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 interface SupportGardenWidgetProps {
   readonly binanceId: string;
+  readonly donationUrl: string;
 }
 
 const TIERS = [
@@ -28,7 +29,7 @@ const TIERS = [
   },
 ] as const;
 
-export default function SupportGardenWidget({ binanceId }: SupportGardenWidgetProps) {
+export default function SupportGardenWidget({ binanceId, donationUrl }: SupportGardenWidgetProps) {
   const [selected, setSelected] = useState<number>(10);
   const [customRaw, setCustomRaw] = useState<string>('');
   const [isCustom, setIsCustom] = useState<boolean>(false);
@@ -151,6 +152,30 @@ export default function SupportGardenWidget({ binanceId }: SupportGardenWidgetPr
             : 'Ayudas directamente a verificar nuevas plantas con la ASPCA y mantener el buscador gratuito 24/7.'}
         </p>
       </div>
+
+      {/* Primary Global Card / Apple Pay Checkout (Gumroad) */}
+      {donationUrl && (
+        <div className="sg-card-checkout">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
+            <div>
+              <strong style={{ display: 'block', fontSize: '0.98rem', color: 'var(--forest)' }}>
+                Donar con Tarjeta, Apple Pay o Google Pay
+              </strong>
+              <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
+                Visa · Mastercard · Amex · Apple Pay · Pago seguro internacional en USD
+              </span>
+            </div>
+            <a
+              href={donationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-clay"
+            >
+              Apoyar con ${amount} USD ahora →
+            </a>
+          </div>
+        </div>
+      )}
 
       {/* Binance Pay Frictionless Box */}
       <div className="sg-binance-panel">
