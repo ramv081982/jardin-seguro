@@ -5,25 +5,9 @@ import { ALL_PLANTS } from '../data/plants';
 ---
 
 <BaseLayout
-  title="Auditor de Jardín Seguro | Semáforo de Plantas para Perros, Gatos y Niños"
-  description="Evalúa en tiempo real qué plantas de tu casa o jardín representan riesgo para tu perro, gato o bebé y descubre reemplazos botánicos seguros."
+  title="Dashboard Botánico y Auditor de Jardín (130 Plantas · 10 Categorías) | JardínSeguro"
+  description="Panel SaaS interactivo donde convergen el Atlas de 130 plantas ASPCA en 10 categorías y tu Auditor de Jardín en tiempo real para perros, gatos y niños."
+  hideChrome
 >
-  <section class="herb-hero" style="padding-bottom: 24px;">
-    <div class="herb-container">
-      <span class="herb-kicker">🔬 Mesa de Trabajo Botánica · Privado en tu navegador</span>
-      <h1 style="font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 10px;">
-        Auditor Interactivo de Jardín Seguro
-      </h1>
-      <p class="herb-hero-lead" style="margin-bottom: 0;">
-        Marca quién vive en tu casa y añade las plantas de tu sala, balcón o patio. El panel derecho calcula tu índice
-        de seguridad y te permite sustituir especies tóxicas por alternativas no tóxicas en un clic.
-      </p>
-    </div>
-  </section>
-
-  <section class="herb-section" style="padding-top: 12px;">
-    <div class="herb-container">
-      <GardenAuditor client:load plants={ALL_PLANTS} />
-    </div>
-  </section>
+  <GardenAuditor client:load plants={ALL_PLANTS} />
 </BaseLayout>

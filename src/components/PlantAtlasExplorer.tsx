@@ -1,6 +1,13 @@
 import React, { useMemo, useState } from 'react';
-import type { HabitatType, MemberType, PlantProfile } from '../types/plant';
-import { getWorstSafetyForHousehold, matchesPlantQuery, MEMBER_LABELS, SAFETY_LABELS } from '../lib/safetyEngine';
+import type { HabitatType, MemberType, PlantCategory, PlantProfile } from '../types/plant';
+import {
+  getPlantCategory,
+  getWorstSafetyForHousehold,
+  matchesPlantQuery,
+  MEMBER_LABELS,
+  PLANT_CATEGORIES,
+  SAFETY_LABELS,
+} from '../lib/safetyEngine';
 import BotanicalPlateSvg from './BotanicalPlateSvg';
 
 interface PlantAtlasExplorerProps {
@@ -11,13 +18,24 @@ const PAGE_SIZE = 18;
 
 export default function PlantAtlasExplorer({ plants }: PlantAtlasExplorerProps) {
   const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<'all' | PlantCategory>('all');
   const [species, setSpecies] = useState<'all' | MemberType>('all');
   const [safety, setSafety] = useState<'all' | 'safe' | 'toxic'>('all');
   const [habitat, setHabitat] = useState<'all' | HabitatType>('all');
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
+  const categoryCounts = useMemo(() => {
+    const map = new Map<PlantCategory, number>();
+    for (const p of plants) {
+      const cat = getPlantCategory(p);
+      map.set(cat, (map.get(cat) ?? 0) + 1);
+    }
+    return map;
+  }, [plants]);
+
   const filtered = useMemo(() => {
     return plants.filter((p) => {
+      if (category !== 'all' && getPlantCategory(p) !== category) return false;
       if (!matchesPlantQuery(p, query)) return false;
       if (habitat !== 'all' && p.habitat !== habitat && p.habitat !== 'ambos') return false;
       const lvl =
@@ -26,14 +44,15 @@ export default function PlantAtlasExplorer({ plants }: PlantAtlasExplorerProps) 
       if (safety === 'toxic' && lvl === 'safe') return false;
       return true;
     });
-  }, [plants, query, species, safety, habitat]);
+  }, [plants, category, query, species, safety, habitat]);
 
   const visiblePlants = filtered.slice(0, visibleCount);
   const remaining = Math.max(0, filtered.length - visiblePlants.length);
-  const hasFilters = Boolean(query.trim()) || species !== 'all' || safety !== 'all' || habitat !== 'all';
+  const hasFilters = Boolean(query.trim()) || category !== 'all' || species !== 'all' || safety !== 'all' || habitat !== 'all';
 
   function resetAll() {
     setQuery('');
+    setCategory('all');
     setSpecies('all');
     setSafety('all');
     setHabitat('all');
@@ -42,6 +61,34 @@ export default function PlantAtlasExplorer({ plants }: PlantAtlasExplorerProps) 
 
   return (
     <div>
+      {/* 10 Botanical Category Pills */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }} role="tablist" aria-label="10 categorías botánicas">
+        <button
+          type="button"
+          className={`member-pill ${category === 'all' ? 'is-active' : ''}`}
+          style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+          onClick={() => {
+            setCategory('all');
+            setVisibleCount(PAGE_SIZE);
+          }}
+        >
+          🌿 Todas ({plants.length})
+        </button>
+        {PLANT_CATEGORIES.map((cat) => (
+          <button
+            key={cat.id}
+            type="button"
+            className={`member-pill ${category === cat.id ? 'is-active' : ''}`}
+            style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+            onClick={() => {
+              setCategory(cat.id);
+              setVisibleCount(PAGE_SIZE);
+            }}
+          >
+            {cat.icon} {cat.label} ({categoryCounts.get(cat.id) ?? 0})
+          </button>
+        ))}
+      </div>
       <div className="atlas-filter-bar">
         <input
           type="search"

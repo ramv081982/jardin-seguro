@@ -2,6 +2,18 @@ export type SafetyLevel = 'safe' | 'caution' | 'toxic' | 'lethal';
 export type HabitatType = 'interior' | 'exterior' | 'ambos';
 export type MemberType = 'perros' | 'gatos' | 'ninos';
 
+export type PlantCategory =
+  | 'hojas-interior'
+  | 'flores-bulbos'
+  | 'suculentas-cactus'
+  | 'palmeras-bambu'
+  | 'helechos-aire'
+  | 'aromaticas-huerto'
+  | 'arbustos-jardin'
+  | 'trepadoras-enredaderas'
+  | 'arboles-frutales'
+  | 'estacionales-navidad';
+
 export interface PlantProfile {
   readonly slug: string;
   readonly commonName: string;

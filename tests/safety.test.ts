@@ -1,14 +1,24 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_PLANTS, ALL_SAFE_PLANTS, ALL_TOXIC_PLANTS, getPlantBySlug } from '../src/data/plants';
-import { evaluateGarden, matchesPlantQuery } from '../src/lib/safetyEngine';
+import { evaluateGarden, getPlantCategory, matchesPlantQuery, PLANT_CATEGORIES } from '../src/lib/safetyEngine';
 
 describe('JardínSeguro Botanical Toxicology Integrity', () => {
-  it('contains 100 unique ASPCA-verified plants (50 toxic/caution + 50 safe)', () => {
-    expect(ALL_TOXIC_PLANTS.length).toBe(50);
-    expect(ALL_SAFE_PLANTS.length).toBe(50);
-    expect(ALL_PLANTS.length).toBe(100);
+  it('contains 130 unique ASPCA-verified plants (65 toxic/caution + 65 safe) across all 10 botanical categories', () => {
+    expect(ALL_TOXIC_PLANTS.length).toBe(65);
+    expect(ALL_SAFE_PLANTS.length).toBe(65);
+    expect(ALL_PLANTS.length).toBe(130);
+    expect(PLANT_CATEGORIES.length).toBe(10);
     const slugs = new Set(ALL_PLANTS.map((p) => p.slug));
-    expect(slugs.size).toBe(100);
+    expect(slugs.size).toBe(130);
+
+    const catCounts = new Map<string, number>();
+    for (const p of ALL_PLANTS) {
+      const cat = getPlantCategory(p);
+      catCounts.set(cat, (catCounts.get(cat) ?? 0) + 1);
+    }
+    for (const c of PLANT_CATEGORIES) {
+      expect(catCounts.get(c.id) ?? 0).toBeGreaterThanOrEqual(6);
+    }
 
     for (const p of ALL_PLANTS) {
       expect(p.sourceUrl.startsWith('https://')).toBe(true);

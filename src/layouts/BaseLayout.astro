@@ -5,10 +5,11 @@ import { SITE } from '../config/site';
 interface Props {
   title: string;
   description: string;
+  hideChrome?: boolean;
   jsonLd?: Record<string, unknown> | readonly Record<string, unknown>[];
 }
 
-const { title, description, jsonLd } = Astro.props;
+const { title, description, hideChrome = false, jsonLd } = Astro.props;
 const currentPath = Astro.url.pathname;
 const canonicalUrl = `${SITE.url}${currentPath}`;
 const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
@@ -46,7 +47,7 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    {/* Floating Botanical Pill Navigation — totally distinct from standard/sidebar headers */}
+    {!hideChrome && (
     <header class="herb-nav-wrap">
       <div class="herb-nav-pill">
         <a href="/" class="herb-brand" aria-label="JardínSeguro Inicio">
@@ -83,11 +84,13 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
         </div>
       </div>
     </header>
+    )}
 
     <main id="contenido">
       <slot />
     </main>
 
+    {!hideChrome && (
     <footer class="herb-footer">
       <div class="herb-container herb-footer-grid">
         <div>
@@ -100,7 +103,7 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
         <div>
           <h4>Herramientas</h4>
           <ul>
-            <li><a href="/plantas/">Atlas de 100 Plantas Verificadas</a></li>
+            <li><a href="/plantas/">Atlas de 130 Plantas (10 Categorías)</a></li>
             <li><a href="/auditor/">Auditor de Jardín Interactivo</a></li>
             <li><a href="/urgencias/">Protocolo de Urgencias y Seguros</a></li>
             <li><a href="/seguridad-exterior/">Seguridad de Patio y Piscina</a></li>
@@ -122,6 +125,7 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
         <span>Recurso educativo verificado con la ASPCA. No sustituye atención veterinaria ni médica de emergencia.</span>
       </div>
     </footer>
+    )}
 
     <script is:inline>
       (function () {
