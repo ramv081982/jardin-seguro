@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { ALL_PLANTS } from '../data/plants';
+---
+
+<BaseLayout
+  title="Acerca de JardínSeguro | Misión y Estándar Editorial"
+  description="Conoce el propósito de JardínSeguro, nuestra metodología de verificación con la ASPCA y nuestro compromiso de acceso libre."
+>
+  <section class="herb-hero" style="padding-bottom: 18px;">
+    <div class="herb-container" style="max-width: 860px;">
+      <span class="herb-kicker">🌿 Proyecto Editorial Independiente</span>
+      <h1>Acerca de JardínSeguro</h1>
+      <p class="herb-hero-lead" style="margin-bottom: 0;">
+        JardínSeguro nace para cerrar una brecha clara: la base toxicológica de plantas más fiable del mundo (ASPCA)
+        está en inglés, mientras millones de familias en España, Latinoamérica y EE. UU. necesitan verificar sus plantas
+        en español con nombres regionales reales.
+      </p>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 860px; display: grid; gap: 18px;">
+      <article class="plant-card">
+        <h2 style="font-size: 1.25rem;">Qué ofrecemos hoy</h2>
+        <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; color: var(--ink-muted);">
+          <li><strong>{ALL_PLANTS.length} fichas botánicas verificadas</strong> en 10 categorías con nombre científico binomial, apodos regionales y nivel de riesgo separado para perros, gatos y niños.</li>
+          <li><strong>Dashboard Botánico y Auditor de Jardín</strong> interactivo que calcula tu índice de seguridad y sugiere reemplazos no tóxicos en un clic.</li>
+          <li><strong>Guías de urgencias y prevención física exterior</strong> para piscinas, vallas y fertilizantes seguros.</li>
+        </ul>
+      </article>
+
+      <article class="plant-card">
+        <h2 style="font-size: 1.25rem;">Independencia y transparencia</h2>
+        <p style="margin: 0; color: var(--ink-muted);">
+          JardínSeguro ({SITE.domain}) es un proyecto educativo independiente no afiliado a la ASPCA ni a marcas de
+          pienso o clínicas privadas. El mantenimiento del dominio, alojamiento y ampliación del atlas se sostiene
+          mediante publicidad responsable y aportes voluntarios de la comunidad.
+        </p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="/metodologia/" class="btn-forest btn-sm">Ver metodología y fuentes</a>
+          <a href="/contacto/" class="btn-linen btn-sm">Contacto editorial</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

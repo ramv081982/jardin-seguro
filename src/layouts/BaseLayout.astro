@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import ConsentBanner from '../components/ConsentBanner';
 import { SITE } from '../config/site';
 
 interface Props {
@@ -22,8 +23,13 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="google-adsense-account" content="ca-pub-6075607743153958" />
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico?v=1" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=1" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=1" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=1" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=1" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#172920" />
 
@@ -113,10 +119,21 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
         <div>
           <h4>Transparencia</h4>
           <ul>
+            <li><a href="/acerca/">Acerca de JardínSeguro</a></li>
             <li><a href="/metodologia/">Fuentes ASPCA y Metodología</a></li>
+            <li><a href="/contacto/">Contacto y Correcciones</a></li>
             <li><a href="/apoyar/">Apoyar el proyecto (Binance Pay)</a></li>
             <li><a href="/privacidad/">Política de Privacidad</a></li>
             <li><a href="/terminos/">Aviso Médico y Términos</a></li>
+            <li>
+              <button
+                type="button"
+                id="js-privacy-btn"
+                style="background:none; border:none; padding:0; color:#C9D6CE; font:inherit; font-size:0.88rem; cursor:pointer; text-decoration:underline;"
+              >
+                Preferencias de privacidad
+              </button>
+            </li>
           </ul>
         </div>
       </div>
@@ -127,15 +144,24 @@ const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     </footer>
     )}
 
+    <ConsentBanner client:load />
+
     <script is:inline>
       (function () {
         var btn = document.getElementById('herb-menu-btn');
         var nav = document.getElementById('herb-nav-links');
-        if (!btn || !nav) return;
-        btn.addEventListener('click', function () {
-          var open = nav.classList.toggle('is-open');
-          btn.setAttribute('aria-expanded', String(open));
-        });
+        if (btn && nav) {
+          btn.addEventListener('click', function () {
+            var open = nav.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', String(open));
+          });
+        }
+        var pBtn = document.getElementById('js-privacy-btn');
+        if (pBtn) {
+          pBtn.addEventListener('click', function () {
+            window.dispatchEvent(new CustomEvent('jardinseguro:open-privacy'));
+          });
+        }
       })();
     </script>
   </body>
