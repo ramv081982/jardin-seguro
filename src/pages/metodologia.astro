@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ALL_PLANTS } from '../data/plants';
+---
+
+<BaseLayout
+  title="Metodología y Fuentes Oficiales ASPCA | JardínSeguro"
+  description="Cómo verificamos las 40 fichas toxicológicas de JardínSeguro contra la ASPCA Animal Poison Control Center y referencias botánicas oficiales."
+>
+  <section class="herb-hero" style="padding-bottom: 20px;">
+    <div class="herb-container" style="max-width: 860px;">
+      <h1>Metodología y Fuentes Verificadas</h1>
+      <p class="herb-hero-lead" style="margin-bottom: 0;">
+        Cada una de las {ALL_PLANTS.length} fichas de JardínSeguro se contrasta por nombre científico binomial con
+        fuentes toxicológicas públicas reconocidas internacionalmente.
+      </p>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 860px; display: grid; gap: 18px;">
+      <article class="plant-card">
+        <h2 style="font-size: 1.25rem;">Estándar de verificación botánica</h2>
+        <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; color: var(--ink-muted);">
+          <li><strong>Cruce por nombre científico:</strong> En español una misma planta cambia de nombre según el país (ej. Poto, Teléfono, Potus, Miami). Todas las fichas se anclan al género y especie botánica oficial.</li>
+          <li><strong>Clasificación separada por especie:</strong> Una planta puede ser letal para gatos y solo irritante para perros (como los lirios verdaderos *Lilium spp.*). Nunca agrupamos riesgos sin distinguir especie.</li>
+          <li><strong>Fuentes primarias citadas:</strong> Cada ficha enlaza directamente a la referencia pública de la <strong>ASPCA Animal Poison Control Center</strong> y principios toxicológicos documentados.</li>
+        </ol>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

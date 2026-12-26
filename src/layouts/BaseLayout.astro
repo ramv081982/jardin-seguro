@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  jsonLd?: Record<string, unknown> | readonly Record<string, unknown>[];
+}
+
+const { title, description, jsonLd } = Astro.props;
+const currentPath = Astro.url.pathname;
+const canonicalUrl = `${SITE.url}${currentPath}`;
+const schemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#172920" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    {schemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    {/* Floating Botanical Pill Navigation — totally distinct from standard/sidebar headers */}
+    <header class="herb-nav-wrap">
+      <div class="herb-nav-pill">
+        <a href="/" class="herb-brand" aria-label="JardínSeguro Inicio">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="36" height="36" rx="18" fill="#172920" />
+            <path d="M20 9C14.5 11.5 11 16.5 11 22.2C11 27.1 15 30.8 20 31.2C25 30.8 29 27.1 29 22.2C29 16.5 25.5 11.5 20 9Z" fill="#2F6B4B" />
+            <path d="M20 12.5V29.5" stroke="#FAF8F3" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M20 19L24.8 15.6" stroke="#FAF8F3" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M20 23.5L15.2 20.1" stroke="#FAF8F3" stroke-width="1.5" stroke-linecap="round" />
+            <circle cx="29.5" cy="10.5" r="4.2" fill="#C85A32" stroke="#FAF8F3" stroke-width="1.5" />
+          </svg>
+          <span class="herb-brand-text">Jardín<strong>Seguro</strong></span>
+        </a>
+
+        <nav aria-label="Navegación principal" class="herb-links" id="herb-nav-links">
+          <a href="/plantas/" aria-current={currentPath.startsWith('/plantas') ? 'page' : undefined}>Atlas de Plantas</a>
+          <a href="/auditor/" aria-current={currentPath.startsWith('/auditor') ? 'page' : undefined}>Auditor de Jardín</a>
+          <a href="/urgencias/" aria-current={currentPath.startsWith('/urgencias') ? 'page' : undefined}>Urgencias</a>
+          <a href="/seguridad-exterior/" aria-current={currentPath.startsWith('/seguridad-exterior') ? 'page' : undefined}>Patio y Piscina</a>
+          <a href="/apoyar/" aria-current={currentPath.startsWith('/apoyar') ? 'page' : undefined}>Apoyar</a>
+        </nav>
+
+        <div class="herb-nav-actions">
+          <a href="/auditor/" class="btn-clay btn-sm">Auditar mi jardín →</a>
+          <button
+            type="button"
+            class="herb-menu-toggle"
+            id="herb-menu-btn"
+            aria-expanded="false"
+            aria-controls="herb-nav-links"
+          >
+            Menú
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="herb-footer">
+      <div class="herb-container herb-footer-grid">
+        <div>
+          <span class="herb-brand-text" style="color: #FAF8F3; font-size: 1.2rem;">Jardín<strong>Seguro</strong></span>
+          <p style="margin: 10px 0 0; color: #C2CEC6; font-size: 0.88rem; max-width: 36ch;">
+            {SITE.tagline}
+          </p>
+        </div>
+
+        <div>
+          <h4>Herramientas</h4>
+          <ul>
+            <li><a href="/plantas/">Atlas de 40 Plantas Verificadas</a></li>
+            <li><a href="/auditor/">Auditor de Jardín Interactivo</a></li>
+            <li><a href="/urgencias/">Protocolo de Urgencias y Seguros</a></li>
+            <li><a href="/seguridad-exterior/">Seguridad de Patio y Piscina</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Transparencia</h4>
+          <ul>
+            <li><a href="/metodologia/">Fuentes ASPCA y Metodología</a></li>
+            <li><a href="/apoyar/">Apoyar el proyecto (Binance Pay)</a></li>
+            <li><a href="/privacidad/">Política de Privacidad</a></li>
+            <li><a href="/terminos/">Aviso Médico y Términos</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="herb-container herb-footer-bottom">
+        <span>&copy; {SITE.year} {SITE.name} ({SITE.domain})</span>
+        <span>Recurso educativo verificado con la ASPCA. No sustituye atención veterinaria ni médica de emergencia.</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var btn = document.getElementById('herb-menu-btn');
+        var nav = document.getElementById('herb-nav-links');
+        if (!btn || !nav) return;
+        btn.addEventListener('click', function () {
+          var open = nav.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PlantSpotlightSearch from '../components/PlantSpotlightSearch';
+import { ALL_PLANTS } from '../data/plants';
+import { TOXIC_PLANTS } from '../data/plantsToxic';
+import { SAFE_PLANTS } from '../data/plantsSafe';
+import { SAFETY_LABELS } from '../lib/safetyEngine';
+
+const highAlert = TOXIC_PLANTS.filter(
+  (p) => p.toxicity.gatos === 'lethal' || p.toxicity.perros === 'lethal',
+).slice(0, 3);
+
+const topSafe = SAFE_PLANTS.slice(0, 6);
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'JardínSeguro',
+  url: 'https://jardinseguro.com/',
+  inLanguage: 'es',
+  description:
+    'Atlas toxicológico en español de plantas seguras y tóxicas para perros, gatos y niños, con auditor interactivo verificado con la ASPCA.',
+};
+---
+
+<BaseLayout
+  title="JardínSeguro | Plantas Tóxicas y Seguras para Perros, Gatos y Niños"
+  description="Verifica en segundos si una planta es tóxica o segura para tu perro, gato o bebé. Atlas en español con 40 fichas verificadas con la ASPCA y auditor interactivo de jardín."
+  jsonLd={websiteSchema}
+>
+  {/* Editorial Botanical Hero */}
+  <section class="herb-hero">
+    <div class="herb-container herb-hero-grid">
+      <div>
+        <span class="herb-kicker">
+          🌿 Verificado con ASPCA Animal Poison Control · 40 fichas botánicas
+        </span>
+        <h1>
+          Descubre en segundos si tus plantas son seguras para tus mascotas y tus hijos.
+        </h1>
+        <p class="herb-hero-lead">
+          El primer atlas toxicológico interactivo en español que cruza nombres regionales de España, México, Colombia,
+          Argentina y EE. UU. con los nombres científicos de la ASPCA. Sin registros ni muros de pago.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="/auditor/" class="btn-clay">Abrir Auditor de Jardín →</a>
+          <a href="/plantas/" class="btn-linen">Explorar las 40 plantas</a>
+        </div>
+      </div>
+
+      <PlantSpotlightSearch client:load plants={ALL_PLANTS} />
+    </div>
+  </section>
+
+  {/* Clinical Red Alert Strip: Most Dangerous Everyday Plants */}
+  <section class="herb-section herb-section-alt">
+    <div class="herb-container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;">
+        <div>
+          <span class="safety-pill is-lethal" style="margin-bottom: 8px;">Alerta Veterinaria Prioritaria</span>
+          <h2 style="margin-bottom: 6px;">Plantas comunes de peligro grave en casa</h2>
+          <p style="margin: 0; color: var(--ink-muted); max-width: 60ch;">
+            Incluso pequeñas cantidades de polen, hojas o semillas de estas especies pueden provocar insuficiencia renal
+            o hepática aguda.
+          </p>
+        </div>
+        <a href="/urgencias/" class="btn-linen btn-sm">Ver protocolo de urgencias →</a>
+      </div>
+
+      <div class="herb-grid-3">
+        {highAlert.map((plant) => (
+          <article class="plant-card">
+            <div class="plant-card-head">
+              <div>
+                <h3 style="font-size: 1.18rem; margin-bottom: 2px;">{plant.commonName}</h3>
+                <span class="plant-sci mono">{plant.scientificName}</span>
+              </div>
+              <span class="safety-pill is-lethal">Peligro grave</span>
+            </div>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--ink-muted);">{plant.summary}</p>
+            <div class="species-row">
+              <span class={`species-chip is-${plant.toxicity.perros}`}>Perros: {SAFETY_LABELS[plant.toxicity.perros]}</span>
+              <span class={`species-chip is-${plant.toxicity.gatos}`}>Gatos: {SAFETY_LABELS[plant.toxicity.gatos]}</span>
+              <span class={`species-chip is-${plant.toxicity.ninos}`}>Niños: {SAFETY_LABELS[plant.toxicity.ninos]}</span>
+            </div>
+            <a href={`/plantas/${plant.slug}/`} style="margin-top: auto; font-weight: 700; font-size: 0.86rem; color: var(--clay);">
+              Ver síntomas, primeros auxilios y reemplazos →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Pet-Friendly Showcase */}
+  <section class="herb-section">
+    <div class="herb-container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 24px;">
+        <div>
+          <span class="safety-pill is-safe" style="margin-bottom: 8px;">100% Pet-Friendly y Seguras</span>
+          <h2 style="margin-bottom: 6px;">Plantas verificadas sin toxicidad</h2>
+          <p style="margin: 0; color: var(--ink-muted); max-width: 58ch;">
+            Alternativas decorativas de interior y jardín aprobadas como no tóxicas para perros, gatos y niños.
+          </p>
+        </div>
+        <a href="/plantas/" class="btn-forest btn-sm">Ver las 20 plantas seguras →</a>
+      </div>
+
+      <div class="herb-grid-3">
+        {topSafe.map((plant) => (
+          <article class="plant-card">
+            <div class="plant-card-head">
+              <div>
+                <h3 style="font-size: 1.12rem; margin-bottom: 2px;">{plant.commonName}</h3>
+                <span class="plant-sci mono">{plant.scientificName}</span>
+              </div>
+              <span class="safety-pill is-safe">Segura</span>
+            </div>
+            <p style="margin: 0; font-size: 0.86rem; color: var(--ink-muted);">{plant.summary}</p>
+            <a href={`/plantas/${plant.slug}/`} style="margin-top: auto; font-weight: 700; font-size: 0.84rem; color: var(--forest);">
+              Ver cuidados y ficha ASPCA →
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Two High-Value Pillars: Auditor + Outdoor Safety */}
+  <section class="herb-section herb-section-alt">
+    <div class="herb-container herb-grid-2">
+      <article class="plant-card" style="background: var(--forest); color: #FAF8F3; border-color: var(--forest);">
+        <span class="safety-pill is-safe" style="align-self: flex-start;">Herramienta Gratuita</span>
+        <h2 style="color: #FAF8F3; margin-bottom: 6px;">Auditor de Jardín Seguro</h2>
+        <p style="color: #C8D5CD; margin: 0 0 12px;">
+          Selecciona si convives con perros, gatos o niños pequeños, marca las plantas de tu hogar y obtén un semáforo
+          de riesgo en tiempo real con reemplazos seguros en un clic.
+        </p>
+        <a href="/auditor/" class="btn-clay" style="align-self: flex-start;">Auditar mi hogar ahora →</a>
+      </article>
+
+      <article class="plant-card">
+        <span class="safety-pill is-caution" style="align-self: flex-start;">Prevención Física Exterior</span>
+        <h2 style="margin-bottom: 6px;">Seguridad de Patios, Piscinas y Fertilizantes</h2>
+        <p style="color: var(--ink-muted); margin: 0 0 12px;">
+          Guía técnica de vallas desmontables para piscinas, alarmas de inmersión, cercos anti-escape y fertilizantes
+          seguros para jardines con niños y mascotas.
+        </p>
+        <a href="/seguridad-exterior/" class="btn-forest" style="align-self: flex-start;">Ver guía de patio seguro →</a>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

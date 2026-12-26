@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { ALL_PLANTS, getPlantsBySlugs } from '../../data/plants';
+import { getWorstSafetyForHousehold, MEMBER_LABELS, SAFETY_LABELS } from '../../lib/safetyEngine';
+import type { PlantProfile } from '../../types/plant';
+
+export function getStaticPaths() {
+  return ALL_PLANTS.map((plant) => ({
+    params: { slug: plant.slug },
+    props: { plant },
+  }));
+}
+
+interface Props {
+  plant: PlantProfile;
+}
+
+const { plant } = Astro.props;
+const worst = getWorstSafetyForHousehold(plant, ['perros', 'gatos', 'ninos']);
+const alternatives = getPlantsBySlugs(plant.safeAlternatives);
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: `¿La planta ${plant.commonName} (${plant.scientificName}) es tóxica para perros y gatos?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: `Para perros: ${SAFETY_LABELS[plant.toxicity.perros]}. Para gatos: ${SAFETY_LABELS[plant.toxicity.gatos]}. ${plant.summary}`,
+      },
+    },
+    {
+      '@type': 'Question',
+      name: `¿Qué síntomas produce ${plant.commonName} si una mascota la muerde?`,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: plant.symptoms.join('; '),
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title={`¿Es tóxica ${plant.commonName} (${plant.scientificName}) para perros, gatos y niños? | JardínSeguro`}
+  description={`${plant.commonName} (${plant.scientificName}): Perros (${SAFETY_LABELS[plant.toxicity.perros]}), Gatos (${SAFETY_LABELS[plant.toxicity.gatos]}), Niños (${SAFETY_LABELS[plant.toxicity.ninos]}). Síntomas, primeros auxilios y reemplazos seguros.`}
+  jsonLd={faqSchema}
+>
+  <section class="herb-hero" style="padding-bottom: 24px;">
+    <div class="herb-container" style="max-width: 960px;">
+      <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+        <a href="/">Inicio</a> / <a href="/plantas/">Atlas de Plantas</a> / <strong>{plant.commonName}</strong>
+      </p>
+
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h1 style="font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom: 6px;">
+            {plant.commonName}
+          </h1>
+          <p class="mono" style="margin: 0; font-size: 0.94rem; color: var(--ink-muted); font-style: italic;">
+            {plant.scientificName} · Familia {plant.family}
+          </p>
+        </div>
+        <span class={`safety-pill is-${worst}`} style="font-size: 0.86rem; padding: 7px 14px;">
+          Nivel general: {SAFETY_LABELS[worst]}
+        </span>
+      </div>
+
+      <p style="margin: 14px 0 0; font-size: 0.86rem; color: var(--ink-muted);">
+        <strong>También conocida como:</strong> {plant.regionalAliases.join(', ')}.
+      </p>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 960px; display: grid; gap: 22px;">
+      {/* Clinical Traffic-Light Matrix */}
+      <div class="herb-grid-3">
+        {(['perros', 'gatos', 'ninos'] as const).map((m) => (
+          <div class="plant-card" style="padding: 16px;">
+            <span style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase;">
+              {m === 'perros' ? '🐶 Perros' : m === 'gatos' ? '🐱 Gatos' : '👶 Niños'}
+            </span>
+            <span class={`safety-pill is-${plant.toxicity[m]}`} style="align-self: flex-start; font-size: 0.84rem;">
+              {SAFETY_LABELS[plant.toxicity[m]]}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Main Clinical Summary */}
+      <article class="plant-card">
+        <h2 style="font-size: 1.35rem; margin-bottom: 4px;">Perfil toxicológico verificado</h2>
+        <p style="margin: 0;">{plant.summary}</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding-top: 8px;">
+          <div style="background: var(--linen); padding: 12px; border-radius: 12px; border: 1px solid var(--sage-line);">
+            <span style="display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase;">Principio activo / tóxico</span>
+            <strong style="font-size: 0.9rem;">{plant.toxicPrinciple}</strong>
+          </div>
+          <div style="background: var(--linen); padding: 12px; border-radius: 12px; border: 1px solid var(--sage-line);">
+            <span style="display: block; font-size: 0.72rem; font-weight: 700; color: var(--ink-muted); text-transform: uppercase;">Ubicación y luz</span>
+            <strong style="font-size: 0.9rem; text-transform: capitalize;">{plant.habitat} · {plant.lightNeed}</strong>
+          </div>
+        </div>
+      </article>
+
+      {/* Symptoms & First Aid */}
+      <div class="herb-grid-2">
+        <article class="plant-card">
+          <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Síntomas reportados</h2>
+          <ul style="margin: 0; padding-left: 1.2rem; color: var(--ink-muted); display: grid; gap: 6px; font-size: 0.92rem;">
+            {plant.symptoms.map((sym) => (
+              <li>{sym}</li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="plant-card">
+          <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Primeros auxilios y acción inmediata</h2>
+          <p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted);">{plant.firstAid}</p>
+          <a href="/urgencias/" style="margin-top: auto; font-weight: 700; font-size: 0.84rem; color: var(--clay);">
+            Ver líneas de emergencia veterinaria →
+          </a>
+        </article>
+      </div>
+
+      {/* Safe Botanical Swaps */}
+      {alternatives.length > 0 && (
+        <article class="plant-card">
+          <h2 style="font-size: 1.25rem; margin-bottom: 4px;">Alternativas 100% seguras recomendadas</h2>
+          <div class="herb-grid-3">
+            {alternatives.map((alt) => (
+              <a
+                href={`/plantas/${alt.slug}/`}
+                style="padding: 12px; border-radius: 14px; background: var(--safe-bg); border: 1px solid var(--safe-bd); text-decoration: none;"
+              >
+                <strong style="display: block; color: var(--safe-fg); font-size: 0.92rem;">{alt.commonName}</strong>
+                <span class="plant-sci mono">{alt.scientificName}</span>
+              </a>
+            ))}
+          </div>
+        </article>
+      )}
+
+      {/* Primary Source Citation */}
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--sage-soft); border: 1px solid var(--sage-line); font-size: 0.84rem;">
+        <span>
+          <strong>Fuente primaria:</strong>{' '}
+          <a href={plant.sourceUrl} target="_blank" rel="noopener noreferrer">{plant.sourceName} ↗</a>
+        </span>
+        <a href="/auditor/" class="btn-clay btn-sm">Añadir al Auditor de Jardín →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

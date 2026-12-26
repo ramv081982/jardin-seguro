@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Urgencias por Ingestión de Plantas y Seguros Veterinarios | JardínSeguro"
+  description="Qué hacer si tu perro, gato o hijo mordió una planta tóxica. Líneas oficiales de toxicología en EE. UU., España y Latinoamérica, y guía de prevención."
+>
+  <section class="herb-hero" style="padding-bottom: 24px;">
+    <div class="herb-container" style="max-width: 960px;">
+      <span class="safety-pill is-lethal" style="margin-bottom: 12px;">Protocolo de Acción Rápida</span>
+      <h1 style="font-size: clamp(1.9rem, 3.3vw, 2.7rem); margin-bottom: 12px;">
+        Qué hacer si tu mascota o hijo mordió una planta sospechosa
+      </h1>
+      <p class="herb-hero-lead" style="margin-bottom: 0;">
+        Ante una ingestión real, los primeros 30 minutos marcan la diferencia. Nunca induzcas el vómito sin indicación
+        veterinaria o médica expresa.
+      </p>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 960px; display: grid; gap: 22px;">
+      <article class="plant-card">
+        <h2 style="font-size: 1.3rem;">4 pasos inmediatos antes de salir a urgencias</h2>
+        <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: 10px; color: var(--ink-muted);">
+          <li><strong>Retira restos visibles de la boca y el pelaje:</strong> especialmente polen de lirios en gatos (incluso lamer el polen al acicalarse puede causar fallo renal).</li>
+          <li><strong>Toma una foto nítida de la planta y guarda una hoja:</strong> si conoces el nombre científico, anótalo para el veterinario o el centro toxicológico.</li>
+          <li><strong>No administres leche, aceite ni agua oxigenada por tu cuenta:</strong> los cristales de oxalato de calcio (Poto, Difenbaquia, Monstera) queman dos veces si se induce el vómito.</li>
+          <li><strong>Llama a tu clínica veterinaria 24h o centro de toxicología:</strong> indica peso aproximado, hora de ingestión y cantidad estimada.</li>
+        </ol>
+      </article>
+
+      <div class="herb-grid-2">
+        <article class="plant-card">
+          <h3 style="font-size: 1.15rem;">Líneas oficiales de Toxicología Veterinaria (EE. UU.)</h3>
+          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; font-size: 0.9rem; color: var(--ink-muted);">
+            <li><strong>ASPCA Animal Poison Control Center (24/7):</strong> (888) 426-4435</li>
+            <li><strong>Pet Poison Helpline (24/7):</strong> (855) 764-7661</li>
+            <li><strong>Poison Control Humanos (EE. UU., gratuito):</strong> 1-800-222-1222</li>
+          </ul>
+        </article>
+
+        <article class="plant-card">
+          <h3 style="font-size: 1.15rem;">Toxicología en España y Latinoamérica</h3>
+          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 8px; font-size: 0.9rem; color: var(--ink-muted);">
+            <li><strong>España (Instituto Nacional de Toxicología, 24h):</strong> 91 562 04 20</li>
+            <li><strong>México (Emergencias):</strong> 911 / Centro Toxicológico local</li>
+            <li><strong>Colombia (Línea Nacional de Toxicología):</strong> 01 8000 916 012 / 123</li>
+          </ul>
+        </article>
+      </div>
+
+      <article class="plant-card" style="background: var(--sage-soft);">
+        <span class="safety-pill is-caution" style="align-self: flex-start;">Prevención Financiera Veterinaria</span>
+        <h2 style="font-size: 1.3rem;">¿Cuánto cuesta una urgencia por intoxicación botánica?</h2>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted);">
+          Una hospitalización de 48 horas con fluidoterapia intravenosa, análisis renales y carbón activado (típica tras
+          exposición a lirios, cicas o adelfa) suele costar entre <strong>$800 y $3,500 USD en Estados Unidos</strong> y
+          entre <strong>450 € y 1,800 € en España</strong>. Contar con un seguro veterinario de accidentes o un fondo de
+          emergencia evita retrasar el tratamiento cuando cada hora cuenta.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/auditor/" class="btn-clay btn-sm">Auditar las plantas de mi casa →</a>
+          <a href="/plantas/" class="btn-linen btn-sm">Consultar el Atlas de 40 plantas</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

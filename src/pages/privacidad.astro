@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Política de Privacidad | JardínSeguro"
+  description="Cómo JardínSeguro protege tu privacidad: almacenamiento local en el navegador y cero cuentas obligatorias."
+>
+  <section class="herb-hero" style="padding-bottom: 16px;">
+    <div class="herb-container" style="max-width: 820px;">
+      <h1>Política de Privacidad</h1>
+      <p class="herb-hero-lead">Última actualización: 2026</p>
+    </div>
+  </section>
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 820px;">
+      <article class="plant-card">
+        <p style="margin: 0;">
+          JardínSeguro ({SITE.domain}) no exige registro, correo electrónico ni creación de cuentas para usar el Atlas
+          de Plantas ni el Auditor de Jardín. Las plantas que marcas en el Auditor se guardan exclusivamente en el
+          almacenamiento local (<code>localStorage</code>) de tu propio navegador.
+        </p>
+        <p style="margin: 0;">
+          Para consultas o solicitudes sobre privacidad, puedes escribir a <strong>{SITE.contactEmail}</strong>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

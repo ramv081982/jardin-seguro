@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PlantAtlasExplorer from '../../components/PlantAtlasExplorer';
+import { ALL_PLANTS } from '../../data/plants';
+---
+
+<BaseLayout
+  title="Atlas de 40 Plantas Seguras y Tóxicas para Mascotas y Niños | JardínSeguro"
+  description="Explora y filtra 40 plantas de interior y exterior por toxicidad en perros, gatos y niños. Incluye nombres científicos, apodos regionales y fuentes ASPCA."
+>
+  <section class="herb-hero" style="padding-bottom: 24px;">
+    <div class="herb-container">
+      <span class="herb-kicker">📚 Herbario Toxicológico Verificado (ASPCA)</span>
+      <h1 style="font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 10px;">
+        Atlas de Plantas Seguras y Tóxicas
+      </h1>
+      <p class="herb-hero-lead" style="margin-bottom: 0;">
+        Filtra por especie (perros, gatos o niños), ubicación o nivel de seguridad, o busca por el nombre común que se
+        usa en tu país.
+      </p>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 12px;">
+    <div class="herb-container">
+      <PlantAtlasExplorer client:load plants={ALL_PLANTS} />
+    </div>
+  </section>
+</BaseLayout>

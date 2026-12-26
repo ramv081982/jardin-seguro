@@ -1,0 +1,15 @@
+{
+  "name": "JardínSeguro | Atlas Toxicológico de Plantas para Mascotas y Niños",
+  "short_name": "JardínSeguro",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#172920",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

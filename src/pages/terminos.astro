@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="Aviso Médico, Veterinario y Términos de Uso | JardínSeguro"
+  description="Aviso legal y educativo de JardínSeguro. La información toxicológica es orientativa y no sustituye la atención veterinaria o médica profesional."
+>
+  <section class="herb-hero" style="padding-bottom: 16px;">
+    <div class="herb-container" style="max-width: 820px;">
+      <h1>Aviso Médico, Veterinario y Términos</h1>
+      <p class="herb-hero-lead">Recurso educativo independiente ({SITE.domain})</p>
+    </div>
+  </section>
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 820px;">
+      <article class="plant-card">
+        <p style="margin: 0;">
+          El contenido publicado en JardínSeguro tiene fines estrictamente informativos y preventivos basados en bases
+          de datos toxicológicas públicas como la ASPCA. <strong>No constituye diagnóstico ni tratamiento médico o
+          veterinario.</strong> Ante cualquier sospecha de ingestión por parte de una mascota o un menor, acude de
+          inmediato a un profesional de urgencias.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
