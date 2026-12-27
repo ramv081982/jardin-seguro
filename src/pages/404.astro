@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada (404) | JardínSeguro"
+  description="La página solicitada no existe en JardínSeguro. Busca entre nuestras 130 plantas verificadas o abre el Auditor de Jardín."
+>
+  <meta slot="head" name="robots" content="noindex, follow" />
+  <section class="herb-section" style="padding: 64px 0; text-align: center;">
+    <div class="herb-container" style="max-width: 620px;">
+      <span class="herb-kicker">Error 404</span>
+      <h1 style="margin: 12px 0;">No encontramos esa página</h1>
+      <p style="color: var(--ink-muted); margin: 0 0 24px;">
+        Es posible que el enlace haya cambiado. Puedes buscar cualquier planta en el atlas o auditar tu hogar en segundos.
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/plantas/" class="btn-forest">Explorar 130 Plantas</a>
+        <a href="/auditor/" class="btn-clay">Abrir Auditor de Jardín</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
