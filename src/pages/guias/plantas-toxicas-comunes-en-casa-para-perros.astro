@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPlantBySlug, getPlantsBySlugs } from '../../data/plants';
+import { SAFETY_LABELS } from '../../lib/safetyEngine';
+import { SITE } from '../../config/site';
+
+const toxicForDogsSlugs = [
+  'cica-palma-sagu',
+  'adelfa-laurel-de-flor',
+  'azalea-rododendro',
+  'poto-telefono',
+  'monstera-costilla-de-adan',
+  'lengua-de-suegra',
+  'aloe-vera',
+  'difenbaquia-loteria',
+  'lirio-de-la-paz-espatifilo',
+  'ficus-benjamina',
+  'zamioculca',
+  'hiedra-inglesa',
+] as const;
+
+const dogToxicPlants = getPlantsBySlugs(toxicForDogsSlugs).map((plant) => {
+  const replacement = getPlantBySlug(plant.safeAlternatives[0]);
+  return { plant, replacement };
+});
+
+const pageUrl = `${SITE.url}/guias/plantas-toxicas-comunes-en-casa-para-perros/`;
+const publishedDate = '2026-01-15';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '12 Plantas Comunes en Casa Tóxicas para Perros y Sus Reemplazos Seguros',
+  description:
+    'Guía ASPCA APCC con 12 plantas domésticas tóxicas o letales para perros (Cica, Adelfa, Poto, Costilla de Adán, Aloe Vera, Difenbaquia) y su alternativa segura.',
+  inLanguage: 'es',
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuáles son las plantas domésticas más letales para los perros?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Entre las especies ornamentales más peligrosas para perros destacan la Cica (Cycas revoluta), que provoca insuficiencia hepática aguda incluso con una semilla, la Adelfa (Nerium oleander) con glucósidos cardíacos y la Azalea (Rhododendron spp.) por sus grayanotoxinas.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿El Poto y la Costilla de Adán son mortales para los perros?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Rara vez son mortales, pero contienen cristales insolubles de oxalato de calcio que producen ardor bucal inmediato, babeo profuso, dificultad para tragar y vómitos. No debe inducirse el vómito porque los cristales irritan dos veces el esófago.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué hago si mi perro mordió una planta tóxica?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Retira restos vegetales de la boca, fotografía la planta y llama de inmediato a tu clínica veterinaria 24 horas indicando peso y tiempo transcurrido. No administres agua oxigenada, leche ni aceite sin indicación veterinaria.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="12 Plantas Comunes en Casa Tóxicas para Perros y Sus Reemplazos Seguros | JardínSeguro"
+  description="Lista verificada con la ASPCA de 12 plantas domésticas tóxicas o letales para perros, sus compuestos activos, síntomas y el reemplazo seguro para cada una."
+  jsonLd={[articleSchema, faqSchema]}
+>
+  <section class="herb-hero" style="padding-bottom: 20px;">
+    <div class="herb-container" style="max-width: 1020px;">
+      <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+        <a href="/">Inicio</a> / <a href="/plantas/">Atlas de Plantas</a> / <strong>12 plantas tóxicas para perros</strong>
+      </p>
+      <span class="safety-pill is-toxic" style="margin-bottom: 12px;">Toxicología Canina · Datos ASPCA APCC 2026</span>
+      <h1 style="font-size: clamp(1.85rem, 3.2vw, 2.65rem); margin-bottom: 10px;">
+        12 Plantas Comunes en Casa Tóxicas para Perros y Sus Reemplazos Seguros
+      </h1>
+
+      <div class="geo-answer-box is-urgent" role="region" aria-label="Respuesta rápida">
+        <span class="geo-answer-label">Respuesta directa (ASPCA 2026)</span>
+        <p style="margin: 0; font-size: 0.96rem; color: var(--ink);">
+          Las plantas comunes más peligrosas para perros en casa son Cica, Adelfa y Azalea (riesgo letal), seguidas de
+          Poto, Costilla de Adán, Lengua de Suegra, Aloe Vera, Difenbaquia, Lirio de la Paz, Ficus, Zamioculca e Hiedra
+          Inglesa. Todas tienen reemplazos seguros.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 1020px; display: grid; gap: 24px;">
+      <div style="display: grid; gap: 12px;">
+        <div>
+          <h2 style="font-size: 1.32rem; margin-bottom: 6px;">
+            Tabla de 12 plantas tóxicas para perros y su sustituto no tóxico
+          </h2>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem;">
+            Cada fila enlaza a la ficha clínica completa de la planta tóxica y a un reemplazo botánico 100% seguro
+            verificado en el mismo hábitat.
+          </p>
+        </div>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Planta tóxica</th>
+                <th>Nivel en perros</th>
+                <th>Principio tóxico (ASPCA)</th>
+                <th>Síntoma clave</th>
+                <th>Reemplazo seguro</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dogToxicPlants.map(({ plant, replacement }) => (
+                <tr>
+                  <td>
+                    <a href={`/plantas/${plant.slug}/`} style="font-weight: 700;">
+                      {plant.commonName}
+                    </a>
+                    <span class="plant-sci mono">{plant.scientificName}</span>
+                  </td>
+                  <td>
+                    <span class={`safety-pill is-${plant.toxicity.perros}`}>
+                      {SAFETY_LABELS[plant.toxicity.perros]}
+                    </span>
+                  </td>
+                  <td>{plant.toxicPrinciple}</td>
+                  <td>{plant.symptoms[0]}</td>
+                  <td>
+                    {replacement && (
+                      <a href={`/plantas/${replacement.slug}/`} style="font-weight: 700; color: var(--safe-fg);">
+                        {replacement.commonName} →
+                      </a>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="plant-card" style="background: var(--sage-soft);">
+        <h2 style="font-size: 1.26rem; margin-bottom: 6px;">
+          3 especies de peligro grave que nunca deben estar al alcance de un perro
+        </h2>
+        <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 8px; font-size: 0.92rem; color: var(--ink-muted);">
+          <li>
+            <strong><a href="/plantas/cica-palma-sagu/">Cica (Cycas revoluta)</a>:</strong> sus semillas contienen
+            cicasina y pueden desencadenar insuficiencia hepática aguda con alta mortalidad incluso tras ingerir 1 o 2
+            semillas. Sustitúyela por <a href="/plantas/palma-areca/">Palma Areca</a>.
+          </li>
+          <li>
+            <strong><a href="/plantas/adelfa-laurel-de-flor/">Adelfa (Nerium oleander)</a>:</strong> contiene
+            glucósidos cardíacos (oleandrina y neriina) capaces de provocar arritmias graves y colapso.
+          </li>
+          <li>
+            <strong><a href="/plantas/azalea-rododendro/">Azalea (Rhododendron spp.)</a>:</strong> sus grayanotoxinas
+            alteran la conducción cardíaca y el sistema nervioso central.
+          </li>
+        </ul>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/auditor/" class="btn-clay btn-sm">Auditar mi jardín con perro →</a>
+          <a href="/urgencias/" class="btn-forest btn-sm">Protocolo de urgencias 24h</a>
+          <a href="/plantas/" class="btn-linen btn-sm">Ver las 130 fichas del Atlas</a>
+        </div>
+      </article>
+
+      <div style="display: grid; gap: 12px;">
+        <h2 style="font-size: 1.32rem; margin: 0;">Preguntas frecuentes sobre perros y plantas tóxicas</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>¿Por qué no debo inducir el vómito si mi perro mordió Poto o Difenbaquia?</h3>
+            <p>
+              El <a href="/plantas/poto-telefono/">Poto</a>, la <a href="/plantas/difenbaquia-loteria/">Difenbaquia</a>
+              y la <a href="/plantas/monstera-costilla-de-adan/">Costilla de Adán</a> contienen cristales insolubles de
+              oxalato de calcio en forma de aguja. Provocar el vómito hace que esos cristales vuelvan a lesionar el
+              esófago y la garganta.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>¿El gel de Aloe Vera también es tóxico para perros?</h3>
+            <p>
+              La toxicidad principal del <a href="/plantas/aloe-vera/">Aloe Vera</a> proviene de las saponinas y la
+              aloína presentes en el látex amarillento bajo la corteza verde, que causan vómitos, diarrea acuosa y
+              letargo cuando el perro muerde la hoja entera.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>¿Cómo sustituyo mis plantas tóxicas sin perder estilo en casa?</h3>
+            <p>
+              Abre el <a href="/auditor/">Auditor de Jardín</a>, marca las especies que ya tienes y haz clic en los
+              reemplazos sugeridos en verde, o consulta nuestra guía de
+              <a href="/guias/plantas-de-interior-seguras-para-gatos/">15 plantas de interior 100% seguras</a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

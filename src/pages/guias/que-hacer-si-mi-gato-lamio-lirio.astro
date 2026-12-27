@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPlantsBySlugs } from '../../data/plants';
+import { SAFETY_LABELS } from '../../lib/safetyEngine';
+import { SITE } from '../../config/site';
+
+const lilyComparisonSlugs = [
+  'lirio-asiatico',
+  'lirio-de-los-valles',
+  'lirio-de-la-paz-espatifilo',
+  'iris-lirio-azul',
+  'caladium-corazon-de-jesus',
+] as const;
+
+const safeFlowerSlugs = [
+  'orquidea-phalaenopsis',
+  'gerbera',
+  'rosa-comun',
+  'violeta-africana',
+] as const;
+
+const comparedPlants = getPlantsBySlugs(lilyComparisonSlugs);
+const safeFlowers = getPlantsBySlugs(safeFlowerSlugs);
+
+const pageUrl = `${SITE.url}/guias/que-hacer-si-mi-gato-lamio-lirio/`;
+const publishedDate = '2026-01-15';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '¿Qué hacer si mi gato lamió polen de lirio? Protocolo ASPCA 2026',
+  description:
+    'Protocolo veterinario paso a paso si tu gato tocó o lamió polen de lirio (Lilium spp.), tabla comparativa de lirios verdaderos frente a falsos lirios y flores seguras.',
+  inLanguage: 'es',
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cuánto polen de lirio es peligroso para un gato?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Según el ASPCA Animal Poison Control Center, incluso unos pocos granos de polen lamidos del pelaje, el agua del florero o un pequeño trozo de hoja de Lilium spp. pueden provocar insuficiencia renal aguda mortal en gatos.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Cuántas horas tengo para llevar a mi gato al veterinario tras contacto con lirios?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Debes acudir de inmediato, idealmente dentro de las primeras 2 horas y nunca esperar más de 18 horas. El pronóstico cae drásticamente si la fluidoterapia intravenosa comienza después de que aparezca daño renal.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿El Lirio de la Paz (Spathiphyllum) causa fallo renal en gatos?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. El Lirio de la Paz pertenece a la familia Araceae y contiene cristales insolubles de oxalato de calcio que producen ardor bucal, babeo y vómitos, pero no provoca el fallo renal agudo de los lirios verdaderos (Lilium spp.).',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="¿Qué hacer si mi gato lamió polen de lirio? Protocolo ASPCA 2026 | JardínSeguro"
+  description="Protocolo de emergencia ASPCA 2026 si tu gato lamió polen de lirio (Lilium spp.): qué hacer en los primeros 30 minutos, tabla de lirios tóxicos y flores seguras."
+  jsonLd={[articleSchema, faqSchema]}
+>
+  <section class="herb-hero" style="padding-bottom: 20px;">
+    <div class="herb-container" style="max-width: 960px;">
+      <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+        <a href="/">Inicio</a> / <a href="/urgencias/">Urgencias</a> / <strong>Polen de lirio en gatos</strong>
+      </p>
+      <span class="safety-pill is-lethal" style="margin-bottom: 12px;">Urgencia Veterinaria Prioritaria · ASPCA APCC 2026</span>
+      <h1 style="font-size: clamp(1.85rem, 3.2vw, 2.65rem); margin-bottom: 10px;">
+        ¿Qué hacer si mi gato lamió polen de lirio? Protocolo ASPCA 2026
+      </h1>
+
+      <div class="geo-answer-box is-urgent" role="region" aria-label="Respuesta rápida de emergencia">
+        <span class="geo-answer-label">Respuesta directa (Protocolo ASPCA)</span>
+        <p style="margin: 0; font-size: 0.96rem; color: var(--ink);">
+          Lleva a tu gato a urgencias veterinarias de inmediato aunque parezca normal. Unos pocos granos de polen de
+          lirio verdadero (<em class="mono">Lilium spp.</em>) causan insuficiencia renal aguda en 24 a 72 horas.
+          Enjuaga el pelaje con agua tibia y no induzcas el vómito.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 960px; display: grid; gap: 24px;">
+      <article class="plant-card">
+        <h2 style="font-size: 1.32rem; margin-bottom: 6px;">Pasos inmediatos en los primeros 30 minutos</h2>
+        <ol style="margin: 0; padding-left: 1.25rem; display: grid; gap: 10px; color: var(--ink-muted); font-size: 0.94rem;">
+          <li>
+            <strong>Aísla al gato del ramo y del florero:</strong> retira los lirios de la habitación y vacía el agua
+            del jarrón, que también contiene la toxina hidrosoluble nefrotóxica.
+          </li>
+          <li>
+            <strong>Limpia el polen del pelaje antes de que se acicale:</strong> usa un paño húmedo con agua tibia o
+            un baño suave solo en la zona manchada para retirar el polvo amarillo o naranja de las patas, el hocico y
+            los bigotes.
+          </li>
+          <li>
+            <strong>Llama y acude a una clínica veterinaria 24 horas:</strong> el tratamiento precoz con descontaminación
+            gástrica, carbón activado y fluidoterapia intravenosa durante 48 horas ofrece la mayor tasa de supervivencia
+            cuando se inicia antes de las 18 horas.
+          </li>
+          <li>
+            <strong>Lleva una foto nítida o una flor en una bolsa cerrada:</strong> confirmar si se trata de un
+            <a href="/plantas/lirio-asiatico/">Lirio Asiático</a> o de otra especie define el protocolo hospitalario.
+            Consulta los teléfonos de toxicología en <a href="/urgencias/">nuestra página de urgencias</a>.
+          </li>
+        </ol>
+      </article>
+
+      <div style="display: grid; gap: 12px;">
+        <div>
+          <h2 style="font-size: 1.32rem; margin-bottom: 6px;">
+            Lirios verdaderos vs. plantas llamadas "lirio": tabla ASPCA APCC
+          </h2>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem;">
+            En español varias plantas ornamentales reciben el nombre común de lirio, pero su toxicidad felina varía de
+            irritación oral a fallo renal o cardíaco letal.
+          </p>
+        </div>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Planta</th>
+                <th>Nombre científico</th>
+                <th>Riesgo en gatos</th>
+                <th>Principio tóxico (ASPCA)</th>
+                <th>Signo clínico principal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparedPlants.map((plant) => (
+                <tr>
+                  <td>
+                    <a href={`/plantas/${plant.slug}/`} style="font-weight: 700;">
+                      {plant.commonName}
+                    </a>
+                  </td>
+                  <td><em class="mono" style="font-size: 0.82rem;">{plant.scientificName}</em></td>
+                  <td>
+                    <span class={`safety-pill is-${plant.toxicity.gatos}`}>
+                      {SAFETY_LABELS[plant.toxicity.gatos]}
+                    </span>
+                  </td>
+                  <td>{plant.toxicPrinciple}</td>
+                  <td>{plant.symptoms[0]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <article class="plant-card" style="background: var(--sage-soft);">
+        <h2 style="font-size: 1.28rem; margin-bottom: 6px;">Flores seguras para sustituir ramos con lirios en casa</h2>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted);">
+          Si convives con gatos, evita por completo cualquier ramo con <a href="/plantas/lirio-asiatico/">Lirio Asiático</a>
+          o <a href="/plantas/lirio-de-los-valles/">Lirio de los Valles</a>. Estas especies están verificadas como
+          no tóxicas para felinos en nuestro atlas:
+        </p>
+        <div class="herb-grid-2">
+          {safeFlowers.map((flower) => (
+            <div class="plant-card" style="padding: 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                <strong>
+                  <a href={`/plantas/${flower.slug}/`} class="plant-title-link">{flower.commonName}</a>
+                </strong>
+                <span class="safety-pill is-safe">Segura</span>
+              </div>
+              <span class="plant-sci mono">{flower.scientificName}</span>
+              <p style="margin: 0; font-size: 0.84rem; color: var(--ink-muted);">{flower.lightNeed}</p>
+            </div>
+          ))}
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;">
+          <a href="/auditor/" class="btn-clay btn-sm">Auditar las plantas de mi casa →</a>
+          <a href="/guias/plantas-de-interior-seguras-para-gatos/" class="btn-forest btn-sm">Ver 15 plantas seguras para gatos</a>
+          <a href="/urgencias/" class="btn-linen btn-sm">Teléfonos de urgencias 24h</a>
+        </div>
+      </article>
+
+      <div style="display: grid; gap: 12px;">
+        <h2 style="font-size: 1.32rem; margin: 0;">Preguntas frecuentes sobre lirios y gatos</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>¿Cuánto polen de lirio es peligroso para un gato?</h3>
+            <p>
+              Incluso una exposición mínima al polen en el pelaje, beber agua del florero o morder un borde de pétalo
+              de <em class="mono">Lilium spp.</em> puede causar necrosis tubular renal aguda. No existe una dosis segura.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>¿Sirve esperar a ver si mi gato vomita antes de ir al veterinario?</h3>
+            <p>
+              No. Los vómitos y el rechazo a la comida pueden aparecer en las primeras 2 horas y luego remitir
+              brevemente mientras avanza el daño renal. La atención veterinaria temprana evita el fallo irreversible.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>¿El Lirio de la Paz es igual de letal que el Lirio Asiático?</h3>
+            <p>
+              No provoca insuficiencia renal, pero el <a href="/plantas/lirio-de-la-paz-espatifilo/">Lirio de la Paz</a>
+              sigue siendo tóxico por sus cristales de oxalato de calcio, que causan dolor oral, babeo y vómitos.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

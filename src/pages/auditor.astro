@@ -2,12 +2,116 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GardenAuditor from '../components/GardenAuditor';
 import { ALL_PLANTS } from '../data/plants';
+import { SITE } from '../config/site';
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'Auditor de Jardín Seguro',
+  url: `${SITE.url}/auditor/`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Web',
+  inLanguage: 'es',
+  isAccessibleForFree: true,
+  description:
+    'Auditor interactivo gratuito en español para evaluar el riesgo toxicológico de 130 plantas de interior y exterior frente a perros, gatos y niños con datos verificados de la ASPCA.',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Cómo calcula el Auditor de Jardín el índice de seguridad de mi casa?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'El auditor cruza las plantas que seleccionas con los perfiles activos de tu hogar (perros, gatos o niños) usando las fichas toxicológicas de la ASPCA APCC. Penaliza con mayor peso las especies de peligro grave como lirios en gatos o cicas en perros y propone reemplazos seguros en un clic.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿El Auditor de Jardín Seguro requiere registro o suscripción?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. Es una aplicación web gratuita (0 USD) sin registro ni muros de pago. Tu lista de plantas se guarda únicamente en el navegador local de tu dispositivo.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué hago si el auditor detecta una planta letal y mi mascota ya la mordió?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Acude de inmediato a una clínica veterinaria de urgencias 24 horas con una foto o una hoja de la planta. No induzcas el vómito por tu cuenta y consulta el protocolo de urgencias de JardínSeguro.',
+      },
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title="Dashboard Botánico y Auditor de Jardín (130 Plantas · 10 Categorías) | JardínSeguro"
   description="Panel SaaS interactivo donde convergen el Atlas de 130 plantas ASPCA en 10 categorías y tu Auditor de Jardín en tiempo real para perros, gatos y niños."
   hideChrome
+  jsonLd={[webAppSchema, faqSchema]}
 >
   <GardenAuditor client:load plants={ALL_PLANTS} />
+
+  <section class="herb-section herb-section-alt" aria-labelledby="guia-auditor-titulo">
+    <div class="herb-container" style="max-width: 980px; display: grid; gap: 22px;">
+      <div>
+        <span class="herb-kicker">Guía rápida · Metodología ASPCA APCC 2026</span>
+        <h2 id="guia-auditor-titulo" style="font-size: clamp(1.45rem, 2.5vw, 1.95rem); margin-bottom: 10px;">
+          Cómo usar el Auditor de Jardín para revisar tus plantas en menos de 2 minutos
+        </h2>
+        <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+          El Auditor de Jardín Seguro analiza tu colección de interior y exterior contra {ALL_PLANTS.length} fichas
+          botánicas verificadas con el ASPCA Animal Poison Control Center. Activa en la barra superior quién convive en
+          casa (perros, gatos o niños), busca cada especie por su nombre común regional o científico y añádela a tu
+          inventario. El panel calcula un índice de seguridad sobre 100, marca las especies tóxicas o de peligro grave
+          y te permite sustituirlas por alternativas 100% no tóxicas con un clic.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <article class="faq-item">
+          <h3>¿Cómo se calcula el índice de seguridad del hogar?</h3>
+          <p>
+            Cada planta se evalúa según el miembro más vulnerable que tengas activado. Por ejemplo, el
+            <a href="/plantas/lirio-asiatico/">Lirio Asiático</a> pasa a peligro grave si hay gatos, mientras que la
+            <a href="/plantas/cica-palma-sagu/">Cica</a> o la <a href="/plantas/adelfa-laurel-de-flor/">Adelfa</a>
+            generan alerta máxima para perros, gatos y niños por igual.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>¿Necesito crear una cuenta para guardar mi inventario?</h3>
+          <p>
+            No. La herramienta es gratuita y funciona en el navegador sin enviar datos personales a servidores
+            externos. Puedes volver a esta página y retomar tu lista cuando incorpores nuevas macetas.
+          </p>
+        </article>
+
+        <article class="faq-item">
+          <h3>¿Dónde consulto protocolos detallados y listas por mascota?</h3>
+          <p>
+            Revisa nuestras guías clínicas: <a href="/guias/que-hacer-si-mi-gato-lamio-lirio/">protocolo por polen de
+            lirio en gatos</a>, <a href="/guias/plantas-de-interior-seguras-para-gatos/">15 plantas de interior seguras
+            para gatos y perros</a> y <a href="/guias/plantas-toxicas-comunes-en-casa-para-perros/">12 plantas tóxicas
+            comunes para perros</a>. Ante una ingestión real, abre el <a href="/urgencias/">protocolo de urgencias</a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

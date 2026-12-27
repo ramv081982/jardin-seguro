@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPlantsBySlugs } from '../../data/plants';
+import { SITE } from '../../config/site';
+
+const safeInteriorSlugs = [
+  'calathea-orbifolia',
+  'cinta-mala-madre',
+  'palma-areca',
+  'orquidea-phalaenopsis',
+  'helecho-de-boston',
+  'peperomia-sandia',
+  'maranta-planta-oracion',
+  'palma-de-salon',
+  'pachira-arbol-dinero',
+  'violeta-africana',
+  'hoya-flor-de-cera',
+  'bromelia-guzmania',
+  'haworthia-cebra',
+  'pilea-dinero-china',
+  'calathea-makoyana',
+] as const;
+
+const safePlants = getPlantsBySlugs(safeInteriorSlugs);
+const pageUrl = `${SITE.url}/guias/plantas-de-interior-seguras-para-gatos/`;
+const publishedDate = '2026-01-15';
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: '15 Plantas de Interior 100% Seguras para Gatos y Perros (ASPCA 2026)',
+  description:
+    'Listado verificado con el ASPCA APCC de 15 plantas de interior no tóxicas para gatos, perros y niños, con luz recomendada y enlaces a fichas botánicas.',
+  inLanguage: 'es',
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: '¿Qué plantas de interior son seguras si mi gato muerde las hojas?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Especies como Calathea Orbifolia, Cinta o Malamadre, Palma de Salón, Helecho de Boston, Maranta, Peperomia Sandía y Orquídea Mariposa están clasificadas como no tóxicas para gatos y perros por el ASPCA APCC.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Una planta segura puede causar vómito si mi gato come demasiadas hojas?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Sí. Aunque una planta no contenga toxinas, masticar gran cantidad de fibra vegetal puede provocar irritación estomacal pasajera o regurgitación leve. Revisa también que no tenga abrillantador foliar ni fertilizante químico.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: '¿Qué plantas seguras aguantan interiores con poca luz?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'La Palma de Salón (Chamaedorea elegans), la Maranta (Maranta leuconeura) y el Helecho de Boston (Nephrolepis exaltata) toleran bien la luz indirecta baja a media sin sol directo.',
+      },
+    },
+  ],
+};
+---
+
+<BaseLayout
+  title="15 Plantas de Interior 100% Seguras para Gatos y Perros (ASPCA 2026) | JardínSeguro"
+  description="Selección verificada con la ASPCA de 15 plantas de interior no tóxicas para gatos, perros y niños: Calathea, Cinta, Palma Areca, Palma de Salón, Peperomia y más."
+  jsonLd={[articleSchema, faqSchema]}
+>
+  <section class="herb-hero" style="padding-bottom: 20px;">
+    <div class="herb-container" style="max-width: 980px;">
+      <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+        <a href="/">Inicio</a> / <a href="/plantas/">Atlas de Plantas</a> / <strong>15 plantas seguras para gatos</strong>
+      </p>
+      <span class="safety-pill is-safe" style="margin-bottom: 12px;">100% Pet-Friendly · Verificado ASPCA APCC 2026</span>
+      <h1 style="font-size: clamp(1.85rem, 3.2vw, 2.65rem); margin-bottom: 10px;">
+        15 Plantas de Interior 100% Seguras para Gatos y Perros (ASPCA 2026)
+      </h1>
+
+      <div class="geo-answer-box" role="region" aria-label="Respuesta rápida">
+        <span class="geo-answer-label">Respuesta directa (ASPCA 2026)</span>
+        <p style="margin: 0; font-size: 0.96rem; color: var(--ink);">
+          Las 15 plantas de interior más seguras para convivir con gatos y perros incluyen Calathea Orbifolia, Cinta,
+          Palma de Salón, Palma Areca, Helecho de Boston, Maranta, Peperomia Sandía y Orquídea Mariposa. Ninguna
+          contiene toxinas registradas por la ASPCA.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="herb-section" style="padding-top: 8px;">
+    <div class="herb-container" style="max-width: 980px; display: grid; gap: 24px;">
+      <div style="display: grid; gap: 12px;">
+        <div>
+          <h2 style="font-size: 1.32rem; margin-bottom: 6px;">
+            Tabla comparativa de 15 plantas no tóxicas para interior
+          </h2>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem;">
+            Todas las especies de esta lista están clasificadas como seguras para gatos, perros y niños en la base de
+            datos de JardínSeguro y el ASPCA Animal Poison Control Center.
+          </p>
+        </div>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Planta</th>
+                <th>Nombre científico</th>
+                <th>Luz recomendada</th>
+                <th>Estado ASPCA</th>
+              </tr>
+            </thead>
+            <tbody>
+              {safePlants.map((plant, idx) => (
+                <tr>
+                  <td class="mono" style="color: var(--ink-muted);">{idx + 1}</td>
+                  <td>
+                    <a href={`/plantas/${plant.slug}/`} style="font-weight: 700;">
+                      {plant.commonName}
+                    </a>
+                  </td>
+                  <td><em class="mono" style="font-size: 0.82rem;">{plant.scientificName}</em></td>
+                  <td>{plant.lightNeed}</td>
+                  <td><span class="safety-pill is-safe">Segura</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="herb-grid-2">
+        <article class="plant-card">
+          <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Mejores opciones para apartamentos con poca luz</h2>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+            Si tus habitaciones reciben poca luz natural, prioriza la
+            <a href="/plantas/palma-de-salon/">Palma de Salón</a>, la
+            <a href="/plantas/maranta-planta-oracion/">Maranta</a> y el
+            <a href="/plantas/helecho-de-boston/">Helecho de Boston</a>. Crecen bien lejos del sol directo sin
+            comprometer la seguridad felina.
+          </p>
+        </article>
+
+        <article class="plant-card">
+          <h2 style="font-size: 1.2rem; margin-bottom: 4px;">Precauciones en macetas pet-friendly</h2>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--ink-muted);">
+            Evita fertilizantes químicos granulados sobre el sustrato, abrillantadores de hojas e insecticidas
+            sistémicos. Si tu gato mastica la tierra, cubre la superficie con piedras decorativas grandes.
+          </p>
+        </article>
+      </div>
+
+      <article class="plant-card" style="background: var(--sage-soft);">
+        <h2 style="font-size: 1.26rem; margin-bottom: 6px;">Comprueba tu hogar completo en tiempo real</h2>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--ink-muted);">
+          Usa el Auditor de Jardín para mezclar estas especies seguras con las plantas que ya tienes en casa y detectar
+          riesgos ocultos como el <a href="/plantas/poto-telefono/">Poto</a> o el
+          <a href="/plantas/lirio-asiatico/">Lirio Asiático</a>.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <a href="/auditor/" class="btn-clay btn-sm">Abrir Auditor de Jardín →</a>
+          <a href="/plantas/" class="btn-forest btn-sm">Explorar el Atlas de 130 plantas</a>
+          <a href="/urgencias/" class="btn-linen btn-sm">Ver protocolo de urgencias</a>
+        </div>
+      </article>
+
+      <div style="display: grid; gap: 12px;">
+        <h2 style="font-size: 1.32rem; margin: 0;">Preguntas frecuentes</h2>
+        <div class="faq-list">
+          <article class="faq-item">
+            <h3>¿La Cinta o Malamadre es segura si mi gato la mordisquea a menudo?</h3>
+            <p>
+              Sí. La <a href="/plantas/cinta-mala-madre/">Cinta o Malamadre</a> es no tóxica para gatos, aunque su
+              textura fibrosa suele atraerlos. Colócala en una maceta colgante si quieres evitar que la pode por juego.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>¿Qué planta segura reemplaza a la Monstera o al Poto?</h3>
+            <p>
+              La <a href="/plantas/calathea-orbifolia/">Calathea Orbifolia</a> ofrece hojas grandes y decorativas en
+              lugar de la Monstera, mientras que la <a href="/plantas/hoya-flor-de-cera/">Hoya o Flor de Cera</a> y la
+              <a href="/plantas/cinta-mala-madre/">Cinta</a> sustituyen muy bien al Poto colgante.
+            </p>
+          </article>
+          <article class="faq-item">
+            <h3>¿Estas 15 plantas también son seguras para perros y bebés?</h3>
+            <p>
+              Sí. Las 15 especies de la tabla tienen calificación de seguridad en los tres perfiles del atlas: gatos,
+              perros y niños.
+            </p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
