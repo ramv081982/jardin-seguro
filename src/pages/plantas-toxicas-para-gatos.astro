@@ -1,0 +1,49 @@
+---
+import FilteredPlantHub from '../components/FilteredPlantHub.astro';
+import { ALL_PLANTS } from '../data/plants';
+import { getFilteredHubPlants } from '../lib/plantSeo';
+
+const toxicCatPlants = getFilteredHubPlants(ALL_PLANTS, 'gatos', 'toxic');
+const count = toxicCatPlants.length;
+const lethalCount = toxicCatPlants.filter((p) => p.toxicity.gatos === 'lethal').length;
+
+const faqs = [
+  {
+    question: '¿Cuáles son las plantas más letales para los gatos según la ASPCA?',
+    answer: `En este atlas destacan ${lethalCount} especies de peligro grave para felinos, encabezadas por el Lirio Asiático (Lilium spp., capaz de causar insuficiencia renal aguda incluso al lamer el polen), Cica, Adelfa, Azalea, Ricino, Dedalera, Floripondio, Lirio de los Valles y Cebollino (Allium).`,
+  },
+  {
+    question: '¿El Poto, la Monstera y la Lengua de Suegra son tóxicos para gatos?',
+    answer:
+      'Sí. El Poto (Epipremnum aureum) y la Monstera o Costilla de Adán (Monstera deliciosa) contienen cristales insolubles de oxalato de calcio que producen ardor oral, babeo y vómitos; la Lengua de Suegra (Dracaena trifasciata) contiene saponinas tóxicas para gatos. Cada ficha incluye reemplazos seguros.',
+  },
+  {
+    question: '¿Qué hago si mi gato mordió una planta tóxica o tuvo contacto con polen de lirio?',
+    answer:
+      'Retira restos visibles de la boca y limpia el pelaje con agua tibia si hubo polen de lirio, toma una foto o guarda una hoja de la planta y acude de inmediato a urgencias veterinarias 24 horas. No induzcas el vómito por tu cuenta.',
+  },
+  {
+    question: '¿Por qué hay plantas seguras para niños o perros que resultan letales para gatos?',
+    answer:
+      'El organismo felino presenta una sensibilidad renal y metabólica particular frente a toxinas de lirios verdaderos (Lilium) y compuestos sulfurados del género Allium como el cebollino. Por eso conviene verificar siempre la etiqueta específica para gatos.',
+  },
+] as const;
+---
+
+<FilteredPlantHub
+  title={`${count} Plantas Tóxicas para Gatos (ASPCA 2026) | JardínSeguro`}
+  description={`Guía ASPCA de ${count} plantas tóxicas y letales para gatos, ordenadas por gravedad (${lethalCount} de peligro grave). Consulta síntomas, urgencias y reemplazos seguros.`}
+  canonicalPath="/plantas-toxicas-para-gatos/"
+  breadcrumbLabel="Plantas tóxicas para gatos"
+  kicker={`🚨 Alerta Felina ASPCA · ${count} especies ordenadas por gravedad`}
+  h1={`${count} Plantas Tóxicas para Gatos y Sus Reemplazos Seguros`}
+  lead={`Consulta las ${count} plantas de interior y exterior con riesgo para felinos en nuestro herbario ASPCA, ordenadas de peligro grave a precaución leve. Cada ficha incluye alternativas 100% seguras para sustituirlas sin perder verde en casa.`}
+  answerBoxLabel="Prioridad clínica felina (ASPCA 2026)"
+  answerBoxText={`De las ${ALL_PLANTS.length} plantas analizadas, ${count} presentan riesgo para gatos (${lethalCount} de peligro grave). Los lirios verdaderos (Lilium), la Cica, la Adelfa y el Cebollino encabezan las urgencias veterinarias; especies comunes como Poto, Monstera y Lengua de Suegra son tóxicas y cuentan con reemplazos seguros directos en cada tarjeta.`}
+  member="gatos"
+  mode="toxic"
+  plants={toxicCatPlants}
+  sectionHeading={`Listado de ${count} plantas tóxicas para gatos (peligro grave primero)`}
+  sectionLead="Ordenadas de mayor a menor gravedad felina con enlaces directos a reemplazos seguros y a la ficha de síntomas y primeros auxilios."
+  faqs={faqs}
+/>

@@ -2,26 +2,78 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlantAtlasExplorer from '../../components/PlantAtlasExplorer';
 import { ALL_PLANTS } from '../../data/plants';
+import { getHubCount, PET_HUBS } from '../../lib/plantSeo';
+import { SITE } from '../../config/site';
 
 const sortedPlants = [...ALL_PLANTS].sort((a, b) =>
   a.commonName.localeCompare(b.commonName, 'es', { sensitivity: 'base' }),
 );
+
+const hubLinks = PET_HUBS.map((hub) => ({
+  ...hub,
+  count: getHubCount(ALL_PLANTS, hub.member, hub.mode),
+}));
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: `${SITE.url}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Atlas de Plantas',
+      item: `${SITE.url}/plantas/`,
+    },
+  ],
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `Atlas de ${sortedPlants.length} Plantas Seguras y Tóxicas`,
+  numberOfItems: sortedPlants.length,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  itemListElement: sortedPlants.map((plant, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: plant.commonName,
+    url: `${SITE.url}/plantas/${plant.slug}/`,
+  })),
+};
 ---
 
 <BaseLayout
   title={`Atlas de ${ALL_PLANTS.length} Plantas Seguras y Tóxicas | JardínSeguro`}
   description={`Explora y filtra ${ALL_PLANTS.length} plantas de interior y exterior por toxicidad en perros, gatos y niños. Incluye nombres científicos, apodos regionales y fuentes ASPCA.`}
+  jsonLd={[breadcrumbSchema, itemListSchema]}
 >
-  <section class="herb-hero" style="padding-bottom: 24px;">
+  <section class="herb-hero" style="padding-bottom: 20px;">
     <div class="herb-container">
+      <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+        <a href="/">Inicio</a> / <strong>Atlas de Plantas</strong>
+      </p>
       <span class="herb-kicker">📚 Herbario Toxicológico Verificado (ASPCA)</span>
       <h1 style="font-size: clamp(1.9rem, 3.2vw, 2.6rem); margin-bottom: 10px;">
         Atlas de Plantas Seguras y Tóxicas
       </h1>
-      <p class="herb-hero-lead" style="margin-bottom: 0;">
+      <p class="herb-hero-lead" style="margin-bottom: 18px;">
         Filtra por especie (perros, gatos o niños), ubicación o nivel de seguridad, o busca por el nombre común que se
         usa en tu país.
       </p>
+
+      <nav aria-label="Listas filtradas por perfil del hogar" class="hub-quick-nav">
+        {hubLinks.map((hub) => (
+          <a href={hub.href} class={`hub-quick-link ${hub.pillClass}`}>
+            {hub.shortLabel} ({hub.count})
+          </a>
+        ))}
+      </nav>
     </div>
   </section>
 

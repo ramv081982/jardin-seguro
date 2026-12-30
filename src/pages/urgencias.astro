@@ -1,13 +1,93 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+
+const pageUrl = `${SITE.url}/urgencias/`;
+const publishedDate = '2026-01-15';
+
+const emergencyFaqs = [
+  {
+    question: '¿Debo inducir el vómito si mi perro o gato mordió una planta tóxica?',
+    answer:
+      'No induzcas el vómito por tu cuenta ni administres leche, aceite o agua oxigenada sin indicación veterinaria. Las plantas con cristales insolubles de oxalato de calcio (Poto, Difenbaquia, Monstera) vuelven a irritar la boca y el esófago al vomitar.',
+  },
+  {
+    question: '¿Qué debo llevar a la clínica veterinaria tras una ingestión sospechosa?',
+    answer:
+      'Lleva una foto nítida de la planta y una hoja o flor guardada en una bolsa, junto con el peso aproximado de tu mascota, la hora estimada del contacto y la cantidad aproximada ingerida.',
+  },
+  {
+    question: '¿Cuánto tiempo tengo para actuar si mi gato tuvo contacto con polen de lirio?',
+    answer:
+      'Actúa de inmediato dentro de los primeros 30 minutos aunque el gato no muestre síntomas. Enjuaga suavemente el pelaje con agua tibia para impedir que siga lamiendo polen y trasládalo a urgencias veterinarias 24 horas para prevenir daño renal agudo.',
+  },
+] as const;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: `${SITE.url}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Urgencias',
+      item: pageUrl,
+    },
+  ],
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Qué hacer si tu mascota o hijo mordió una planta sospechosa',
+  description:
+    'Protocolo de acción rápida en los primeros 30 minutos ante intoxicación por plantas en perros, gatos o niños, con teléfonos oficiales de toxicología en EE. UU., España y Latinoamérica.',
+  inLanguage: 'es',
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: pageUrl,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+  },
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: emergencyFaqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   title="Urgencias por Plantas Tóxicas en Mascotas | JardínSeguro"
   description="Qué hacer si tu perro, gato o hijo mordió una planta tóxica. Líneas oficiales de toxicología en EE. UU., España y Latinoamérica, y guía de prevención."
+  jsonLd={[breadcrumbSchema, articleSchema, faqSchema]}
 >
   <section class="herb-hero" style="padding-bottom: 24px;">
     <div class="herb-container" style="max-width: 960px;">
+      <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+        <a href="/">Inicio</a> / <strong>Urgencias</strong>
+      </p>
       <span class="safety-pill is-lethal" style="margin-bottom: 12px;">Protocolo de Acción Rápida</span>
       <h1 style="font-size: clamp(1.9rem, 3.3vw, 2.7rem); margin-bottom: 12px;">
         Qué hacer si tu mascota o hijo mordió una planta sospechosa
@@ -62,9 +142,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </p>
         <div style="display: flex; flex-wrap: wrap; gap: 10px;">
           <a href="/auditor/" class="btn-clay btn-sm">Auditar las plantas de mi casa →</a>
-          <a href="/plantas/" class="btn-linen btn-sm">Consultar el Atlas de 130 plantas</a>
+          <a href="/plantas-toxicas-para-gatos/" class="btn-linen btn-sm">Plantas tóxicas para gatos</a>
+          <a href="/plantas-toxicas-para-perros/" class="btn-linen btn-sm">Plantas tóxicas para perros</a>
+          <a href="/plantas/" class="btn-linen btn-sm">Atlas de 130 plantas</a>
         </div>
       </article>
+
+      <div style="display: grid; gap: 12px;">
+        <h2 style="font-size: 1.32rem; margin: 0;">Preguntas frecuentes ante una intoxicación botánica</h2>
+        <div class="faq-list">
+          {emergencyFaqs.map((item) => (
+            <article class="faq-item">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

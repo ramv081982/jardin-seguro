@@ -1,0 +1,48 @@
+---
+import FilteredPlantHub from '../components/FilteredPlantHub.astro';
+import { ALL_PLANTS } from '../data/plants';
+import { getFilteredHubPlants } from '../lib/plantSeo';
+
+const safeCatPlants = getFilteredHubPlants(ALL_PLANTS, 'gatos', 'safe');
+const count = safeCatPlants.length;
+
+const faqs = [
+  {
+    question: `¿Cuántas plantas seguras para gatos incluye este directorio verificado con la ASPCA?`,
+    answer: `Este listado reúne ${count} plantas clasificadas como no tóxicas para gatos en el herbario de JardínSeguro, contrastadas con el ASPCA Animal Poison Control Center. Todas incluyen nombre científico, apodos regionales en español, luz recomendada y ficha individual.`,
+  },
+  {
+    question: '¿Qué plantas de interior seguras para gatos toleran poca luz?',
+    answer:
+      'La Palma de Salón (Chamaedorea elegans), la Maranta (Maranta leuconeura), el Helecho de Boston (Nephrolepis exaltata) y varias especies de Calathea se adaptan bien a interiores con luz indirecta baja o media sin representar riesgo toxicológico para felinos.',
+  },
+  {
+    question: '¿Una planta segura puede causar vómito si mi gato come muchas hojas?',
+    answer:
+      'Sí. Aunque ninguna de estas especies contiene toxinas registradas por la ASPCA, ingerir gran cantidad de fibra vegetal puede provocar irritación estomacal leve o regurgitación pasajera. Revisa además que las hojas no tengan abrillantadores ni pesticidas.',
+  },
+  {
+    question: '¿Cómo compruebo si las plantas que ya tengo en casa son seguras para mi gato?',
+    answer:
+      'Abre el Auditor interactivo de JardínSeguro, deja activo el perfil Gatos y marca las plantas de tu casa por nombre común o científico. El sistema calcula tu índice de seguridad y sugiere reemplazos no tóxicos con un clic.',
+  },
+] as const;
+---
+
+<FilteredPlantHub
+  title={`${count} Plantas Seguras para Gatos (ASPCA 2026) | JardínSeguro`}
+  description={`Listado ASPCA de ${count} plantas no tóxicas y seguras para gatos en interior y jardín. Incluye luz, cuidados, apodos regionales y auditor interactivo gratis.`}
+  canonicalPath="/plantas-seguras-para-gatos/"
+  breadcrumbLabel="Plantas seguras para gatos"
+  kicker={`🐱 Verificado ASPCA · ${count} especies no tóxicas para felinos`}
+  h1={`${count} Plantas Seguras para Gatos (Verificadas ASPCA)`}
+  lead={`Directorio completo de las ${count} plantas de interior, balcón y jardín sin toxicidad para gatos en nuestro atlas de ${ALL_PLANTS.length} especies. Cada tarjeta enlaza a su ficha botánica con luz recomendada y verificación para perros y niños.`}
+  answerBoxLabel="Resumen verificado ASPCA 2026"
+  answerBoxText={`Las ${count} especies de esta lista están catalogadas como seguras (no tóxicas) para gatos según el ASPCA Animal Poison Control Center. Destacan opciones populares de interior como Calathea Orbifolia, Cinta o Malamadre, Palma Areca, Palma de Salón, Helecho de Boston, Peperomia Sandía y Orquídea Mariposa.`}
+  member="gatos"
+  mode="safe"
+  plants={safeCatPlants}
+  sectionHeading={`Listado completo de ${count} plantas no tóxicas para gatos`}
+  sectionLead="Ordenadas alfabéticamente con nombre científico, ubicación habitual, luz recomendada y estado simultáneo para perros y niños."
+  faqs={faqs}
+/>

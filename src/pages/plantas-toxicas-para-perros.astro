@@ -1,0 +1,49 @@
+---
+import FilteredPlantHub from '../components/FilteredPlantHub.astro';
+import { ALL_PLANTS } from '../data/plants';
+import { getFilteredHubPlants } from '../lib/plantSeo';
+
+const toxicDogPlants = getFilteredHubPlants(ALL_PLANTS, 'perros', 'toxic');
+const count = toxicDogPlants.length;
+const lethalCount = toxicDogPlants.filter((p) => p.toxicity.perros === 'lethal').length;
+
+const faqs = [
+  {
+    question: '¿Cuáles son las plantas más peligrosas o letales para los perros?',
+    answer: `Este directorio identifica ${lethalCount} especies de peligro grave para perros: Cica o Palma de Sagú (Cycas revoluta, altamente hepatotóxica), Adelfa, Azalea, Ricino, Dedalera, Floripondio y Lirio de los Valles. Cualquier ingestión requiere urgencias veterinarias inmediatas.`,
+  },
+  {
+    question: '¿Qué plantas de interior comunes son tóxicas para los perros?',
+    answer:
+      'Poto, Monstera (Costilla de Adán), Difenbaquia, Lirio de la Paz, Lengua de Suegra, Aloe Vera, Árbol de Jade, Tulipán y Narciso son habituales en hogares y están clasificadas como tóxicas para perros por la ASPCA.',
+  },
+  {
+    question: '¿Debo inducir el vómito si mi perro mordió o tragó una planta tóxica?',
+    answer:
+      'No induzcas el vómito sin indicación veterinaria expresa. Las plantas ricas en cristales de oxalato de calcio (Poto, Monstera, Difenbaquia, Filodendro) queman de nuevo boca y esófago al regresar. Lleva una foto o una hoja de la planta a urgencias.',
+  },
+  {
+    question: '¿Qué alternativas pet-friendly reemplazan a las plantas tóxicas más comunes?',
+    answer:
+      'En lugar de la Cica (letal) puedes elegir Palma Areca, Palma de Salón o Palmera Kentia; para sustituir Poto o Hiedra Inglesa, opta por Cinta o Malamadre y Hoya (Flor de Cera). Cada tarjeta muestra reemplazos seguros verificados.',
+  },
+] as const;
+---
+
+<FilteredPlantHub
+  title={`${count} Plantas Tóxicas para Perros (ASPCA 2026) | JardínSeguro`}
+  description={`Guía ASPCA de ${count} plantas tóxicas y letales para perros, ordenadas por riesgo (${lethalCount} de peligro grave). Revisa síntomas, primeros auxilios y reemplazos.`}
+  canonicalPath="/plantas-toxicas-para-perros/"
+  breadcrumbLabel="Plantas tóxicas para perros"
+  kicker={`🚨 Alerta Canina ASPCA · ${count} especies ordenadas por gravedad`}
+  h1={`${count} Plantas Tóxicas para Perros y Alternativas Seguras`}
+  lead={`Revisa las ${count} plantas de casa, balcón y patio con toxicidad para perros, ordenadas de peligro grave a precaución leve. Incluye enlaces directos a síntomas, primeros auxilios y reemplazos no tóxicos verificados por la ASPCA.`}
+  answerBoxLabel="Prioridad clínica canina (ASPCA 2026)"
+  answerBoxText={`De las ${ALL_PLANTS.length} especies del atlas, ${count} presentan riesgo para perros (${lethalCount} de peligro grave como Cica, Adelfa, Azalea y Ricino). Cada especie tóxica enlaza a sus síntomas, pasos de emergencia y alternativas 100% seguras para sustituirla.`}
+  member="perros"
+  mode="toxic"
+  plants={toxicDogPlants}
+  sectionHeading={`Listado de ${count} plantas tóxicas para perros (peligro grave primero)`}
+  sectionLead="Ordenadas por severidad clínica canina con reemplazos botánicos seguros y enlace a cada ficha toxicológica completa."
+  faqs={faqs}
+/>

@@ -1,0 +1,342 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BotanicalPlateSvg from './BotanicalPlateSvg';
+import { ALL_PLANTS, getPlantsBySlugs } from '../data/plants';
+import { getHubCount, PET_HUBS } from '../lib/plantSeo';
+import { MEMBER_LABELS, SAFETY_LABELS } from '../lib/safetyEngine';
+import { SITE } from '../config/site';
+import type { MemberType, PlantProfile } from '../types/plant';
+
+export interface HubFaqItem {
+  readonly question: string;
+  readonly answer: string;
+}
+
+export interface HighRiskAlertConfig {
+  readonly heading: string;
+  readonly lead: string;
+  readonly plants: readonly PlantProfile[];
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  breadcrumbLabel: string;
+  kicker: string;
+  h1: string;
+  lead: string;
+  answerBoxLabel: string;
+  answerBoxText: string;
+  member: MemberType;
+  mode: 'safe' | 'toxic';
+  plants: readonly PlantProfile[];
+  sectionHeading: string;
+  sectionLead: string;
+  faqs: readonly HubFaqItem[];
+  highRiskAlert?: HighRiskAlertConfig;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  breadcrumbLabel,
+  kicker,
+  h1,
+  lead,
+  answerBoxLabel,
+  answerBoxText,
+  member,
+  mode,
+  plants,
+  sectionHeading,
+  sectionLead,
+  faqs,
+  highRiskAlert,
+} = Astro.props;
+
+const lethalCount = plants.filter((p) => p.toxicity[member] === 'lethal').length;
+const toxicCount = plants.filter((p) => p.toxicity[member] === 'toxic').length;
+const cautionCount = plants.filter((p) => p.toxicity[member] === 'caution').length;
+
+const otherHubs = PET_HUBS.filter((hub) => hub.href !== canonicalPath).map((hub) => ({
+  ...hub,
+  count: getHubCount(ALL_PLANTS, hub.member, hub.mode),
+}));
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: `${SITE.url}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Atlas de Plantas',
+      item: `${SITE.url}/plantas/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 3,
+      name: breadcrumbLabel,
+      item: `${SITE.url}${canonicalPath}`,
+    },
+  ],
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: h1,
+  description,
+  numberOfItems: plants.length,
+  itemListOrder:
+    mode === 'toxic'
+      ? 'https://schema.org/ItemListOrderDescending'
+      : 'https://schema.org/ItemListOrderAscending',
+  itemListElement: plants.map((plant, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: plant.commonName,
+    url: `${SITE.url}/plantas/${plant.slug}/`,
+  })),
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[breadcrumbSchema, itemListSchema, faqSchema]}
+>
+  <section class="herb-hero" style="padding-bottom: 24px;">
+    <div class="herb-container">
+      <p style="margin: 0 0 12px; font-size: 0.84rem; color: var(--ink-muted);">
+        <a href="/">Inicio</a> / <a href="/plantas/">Atlas de Plantas</a> / <strong>{breadcrumbLabel}</strong>
+      </p>
+
+      <span class="herb-kicker">{kicker}</span>
+      <h1 style="font-size: clamp(1.9rem, 3.4vw, 2.75rem); margin-bottom: 12px; max-width: 24ch;">
+        {h1}
+      </h1>
+      <p class="herb-hero-lead" style="margin-bottom: 20px; max-width: 64ch;">
+        {lead}
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+        <a href="/auditor/" class="btn-clay">Auditar las plantas de mi casa gratis →</a>
+        {mode === 'toxic' ? (
+          <a href="/urgencias/" class="btn-linen">Protocolo de urgencias veterinarias</a>
+        ) : (
+          <a href="/plantas/" class="btn-linen">Explorar el Atlas de {ALL_PLANTS.length} plantas</a>
+        )}
+      </div>
+
+      <div class={`geo-answer-box ${mode === 'toxic' ? 'is-urgent' : ''}`} role="region" aria-label={answerBoxLabel}>
+        <span class="geo-answer-label">{answerBoxLabel}</span>
+        <p style="margin: 0; font-size: 0.94rem; color: var(--ink);">{answerBoxText}</p>
+        {mode === 'toxic' && (
+          <div class="hub-breakdown-row">
+            <span class="safety-pill is-lethal">{lethalCount} peligro grave</span>
+            <span class="safety-pill is-toxic">{toxicCount} tóxicas</span>
+            <span class="safety-pill is-caution">{cautionCount} precaución leve</span>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {highRiskAlert && highRiskAlert.plants.length > 0 && (
+    <section class="herb-section herb-section-alt" aria-labelledby="alerta-riesgo-titulo">
+      <div class="herb-container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
+          <div>
+            <span class="safety-pill is-lethal" style="margin-bottom: 8px;">Alerta Prioritaria en Casa</span>
+            <h2 id="alerta-riesgo-titulo" style="font-size: clamp(1.35rem, 2.3vw, 1.8rem); margin-bottom: 6px;">
+              {highRiskAlert.heading}
+            </h2>
+            <p style="margin: 0; color: var(--ink-muted); max-width: 64ch; font-size: 0.92rem;">
+              {highRiskAlert.lead}
+            </p>
+          </div>
+          <a href="/urgencias/" class="btn-linen btn-sm">Ver teléfonos de toxicología →</a>
+        </div>
+
+        <div class="herb-grid-3">
+          {highRiskAlert.plants.map((plant) => (
+            <article class="plant-card">
+              <div class="plant-card-head">
+                <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                  <BotanicalPlateSvg plant={plant} size={42} />
+                  <div style="min-width: 0;">
+                    <h3 style="font-size: 1.06rem; margin-bottom: 2px;">
+                      <a href={`/plantas/${plant.slug}/`} class="plant-title-link">{plant.commonName}</a>
+                    </h3>
+                    <span class="plant-sci mono">{plant.scientificName}</span>
+                  </div>
+                </div>
+                <span class="safety-pill is-lethal">Peligro grave</span>
+              </div>
+              <p class="plant-summary-clamp">{plant.summary}</p>
+              <p style="margin: 0; font-size: 0.8rem; color: var(--ink-muted);">
+                <strong>Principio tóxico:</strong> {plant.toxicPrinciple}
+              </p>
+              <a href={`/plantas/${plant.slug}/`} style="margin-top: auto; font-weight: 700; font-size: 0.84rem; color: var(--clay);">
+                Ver síntomas y primeros auxilios →
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="herb-section" aria-labelledby="listado-hub-titulo">
+    <div class="herb-container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 22px;">
+        <div>
+          <h2 id="listado-hub-titulo" style="font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin-bottom: 6px;">
+            {sectionHeading}
+          </h2>
+          <p style="margin: 0; color: var(--ink-muted); max-width: 66ch; font-size: 0.92rem;">
+            {sectionLead}
+          </p>
+        </div>
+        <span class="herb-kicker" style="margin-bottom: 0;">
+          {plants.length} fichas verificadas ASPCA
+        </span>
+      </div>
+
+      <div class="herb-grid-3">
+        {plants.map((plant) => {
+          const targetLevel = plant.toxicity[member];
+          const swaps = mode === 'toxic' ? getPlantsBySlugs(plant.safeAlternatives).slice(0, 3) : [];
+          return (
+            <article class="plant-card">
+              <div class="plant-card-head">
+                <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                  <BotanicalPlateSvg plant={plant} size={44} />
+                  <div style="min-width: 0;">
+                    <h3 style="font-size: 1.06rem; margin-bottom: 2px;">
+                      <a href={`/plantas/${plant.slug}/`} class="plant-title-link">
+                        {plant.commonName}
+                      </a>
+                    </h3>
+                    <span class="plant-sci mono">{plant.scientificName}</span>
+                  </div>
+                </div>
+                <span class={`safety-pill is-${targetLevel}`}>{SAFETY_LABELS[targetLevel]}</span>
+              </div>
+
+              <p class="plant-summary-clamp">{plant.summary}</p>
+
+              <div class="species-row">
+                {(['perros', 'gatos', 'ninos'] as const).map((m) => (
+                  <span class={`species-chip is-${plant.toxicity[m]} ${m === member ? 'is-focused' : ''}`}>
+                    {MEMBER_LABELS[m]}: {SAFETY_LABELS[plant.toxicity[m]]}
+                  </span>
+                ))}
+              </div>
+
+              {mode === 'toxic' ? (
+                <div class="hub-swap-box">
+                  <span class="hub-swap-label">Reemplazos seguros verificados:</span>
+                  <div class="hub-swap-row">
+                    {swaps.map((alt) => (
+                      <a href={`/plantas/${alt.slug}/`} class="hub-swap-chip">
+                        {alt.commonName}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <p style="margin: 0; font-size: 0.8rem; color: var(--ink-muted);">
+                  <strong style="text-transform: capitalize;">{plant.habitat}</strong> · {plant.lightNeed}
+                </p>
+              )}
+
+              <div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--sage-soft); padding-top: 9px;">
+                <span style="font-size: 0.74rem; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;">
+                  {plant.regionalAliases.slice(0, 2).join(' · ')}
+                </span>
+                <a
+                  href={`/plantas/${plant.slug}/`}
+                  style={`font-size: 0.84rem; font-weight: 700; white-space: nowrap; color: ${mode === 'toxic' ? 'var(--clay)' : 'var(--forest)'};`}
+                >
+                  Ver ficha →
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="herb-section herb-section-alt" aria-labelledby="otros-perfiles-titulo">
+    <div class="herb-container" style="display: grid; gap: 22px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <span class="herb-kicker" style="margin-bottom: 8px;">Listas Filtradas ASPCA</span>
+          <h2 id="otros-perfiles-titulo" style="font-size: clamp(1.35rem, 2.3vw, 1.8rem); margin-bottom: 6px;">
+            Explora otras listas por perfil del hogar
+          </h2>
+          <p style="margin: 0; color: var(--ink-muted); font-size: 0.92rem; max-width: 62ch;">
+            Si en tu casa conviven perros, gatos y niños al mismo tiempo, revisa también estas vistas filtradas o cruza
+            todas tus plantas en el Auditor interactivo.
+          </p>
+        </div>
+        <a href="/auditor/" class="btn-clay btn-sm">Abrir Auditor de Jardín →</a>
+      </div>
+
+      <div class="hub-strip-grid is-four">
+        {otherHubs.map((hub) => (
+          <a href={hub.href} class="hub-pill-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span class={`safety-pill ${hub.pillClass}`}>{hub.badgeLabel}</span>
+              <span class="mono" style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted);">
+                {hub.count} plantas
+              </span>
+            </div>
+            <strong class="hub-pill-title">{hub.shortLabel}</strong>
+            <span class="hub-pill-desc">{hub.cardSummary}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="herb-section" aria-labelledby="faq-hub-titulo">
+    <div class="herb-container" style="max-width: 960px; display: grid; gap: 14px;">
+      <h2 id="faq-hub-titulo" style="font-size: clamp(1.35rem, 2.3vw, 1.8rem); margin: 0;">
+        Preguntas frecuentes
+      </h2>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <article class="faq-item">
+            <h3>{faq.question}</h3>
+            <p>{faq.answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -4,6 +4,7 @@ import PlantSpotlightSearch from '../components/PlantSpotlightSearch';
 import BotanicalPlateSvg from '../components/BotanicalPlateSvg';
 import { ALL_PLANTS, ALL_SAFE_PLANTS, ALL_TOXIC_PLANTS } from '../data/plants';
 import { getPlantPhoto } from '../data/plantImages';
+import { getHubCount, PET_HUBS } from '../lib/plantSeo';
 import { SAFETY_LABELS } from '../lib/safetyEngine';
 
 const highAlert = ALL_TOXIC_PLANTS.filter(
@@ -11,6 +12,10 @@ const highAlert = ALL_TOXIC_PLANTS.filter(
 ).slice(0, 3);
 
 const topSafe = ALL_SAFE_PLANTS.slice(0, 6);
+const profileHubs = PET_HUBS.map((hub) => ({
+  ...hub,
+  count: getHubCount(ALL_PLANTS, hub.member, hub.mode),
+}));
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -49,6 +54,34 @@ const websiteSchema = {
       </div>
 
       <PlantSpotlightSearch client:load plants={ALL_PLANTS} />
+    </div>
+  </section>
+
+  {/* Profile-Based Hub Strip */}
+  <section class="herb-section" style="padding: 18px 0 36px;" aria-labelledby="perfil-hogar-titulo">
+    <div class="herb-container">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+        <h2 id="perfil-hogar-titulo" style="font-size: clamp(1.25rem, 2vw, 1.55rem); margin: 0;">
+          Explora por perfil del hogar
+        </h2>
+        <span style="font-size: 0.84rem; color: var(--ink-muted);">
+          Listas completas filtradas del herbario ASPCA ({ALL_PLANTS.length} especies)
+        </span>
+      </div>
+      <div class="hub-strip-grid">
+        {profileHubs.map((hub) => (
+          <a href={hub.href} class="hub-pill-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <span class={`safety-pill ${hub.pillClass}`}>{hub.badgeLabel}</span>
+              <span class="mono" style="font-size: 0.76rem; font-weight: 700; color: var(--ink-muted);">
+                {hub.count}
+              </span>
+            </div>
+            <strong class="hub-pill-title">{hub.shortLabel}</strong>
+            <span class="hub-pill-desc">{hub.cardSummary}</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 

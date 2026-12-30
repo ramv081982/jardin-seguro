@@ -1,0 +1,57 @@
+---
+import FilteredPlantHub from '../components/FilteredPlantHub.astro';
+import { ALL_PLANTS } from '../data/plants';
+import { getFilteredHubPlants } from '../lib/plantSeo';
+
+const safeKidPlants = getFilteredHubPlants(ALL_PLANTS, 'ninos', 'safe');
+const lethalForKids = ALL_PLANTS.filter((p) => p.toxicity.ninos === 'lethal').sort((a, b) =>
+  a.commonName.localeCompare(b.commonName, 'es', { sensitivity: 'base' }),
+);
+
+const count = safeKidPlants.length;
+const lethalCount = lethalForKids.length;
+
+const faqs = [
+  {
+    question: `¿Por qué hay ${count} plantas seguras para niños frente a 65 para perros o gatos?`,
+    answer: `Varias especies aromáticas, frutales o ornamentales como Lavanda, Clavel, Dalia, Aguacate, Limonero, Cebollino, Nogal Negro, Laurel de Cocina y Orégano se consideran seguras en hogares con niños pero son tóxicas o de precaución para perros o gatos. Cada tarjeta muestra los tres perfiles a la vez.`,
+  },
+  {
+    question: '¿Cuáles son las plantas de jardín de mayor riesgo para niños pequeños?',
+    answer: `Las ${lethalCount} especies de peligro grave de este atlas son Cica (Cycas revoluta), Adelfa (Nerium oleander), Ricino (Ricinus communis), Dedalera (Digitalis purpurea), Floripondio (Brugmansia) y Lirio de los Valles (Convallaria majalis). Conviene evitarlas por completo en jardines familiares.`,
+  },
+  {
+    question: '¿Qué debo hacer si un niño pequeño mastica una hoja, semilla o flor desconocida?',
+    answer:
+      'Retira los restos visibles de la boca, enjuaga suavemente con agua, guarda una foto o una muestra de la planta y llama de inmediato al centro de toxicología humana o a emergencias médicas. No induzcas el vómito por tu cuenta.',
+  },
+  {
+    question: '¿Cómo elijo plantas seguras si en casa conviven niños, perros y gatos?',
+    answer:
+      'Comprueba que las tres etiquetas (Niños, Perros y Gatos) aparezcan como Segura en cada tarjeta o activa los tres perfiles simultáneamente en el Auditor de JardínSeguro para validar todo tu inventario gratis.',
+  },
+] as const;
+---
+
+<FilteredPlantHub
+  title={`${count} Plantas Seguras para Niños (ASPCA 2026) | JardínSeguro`}
+  description={`Directorio ASPCA de ${count} plantas seguras para hogares con niños y bebés, más alerta de las ${lethalCount} especies de peligro grave. Filtra y audita tu casa gratis.`}
+  canonicalPath="/plantas-seguras-para-ninos/"
+  breadcrumbLabel="Plantas seguras para niños"
+  kicker={`👶 Hogar Familiar Seguro · ${count} especies verificadas`}
+  h1={`${count} Plantas Seguras para Niños y Alerta de Riesgos en Casa`}
+  lead={`Consulta las ${count} especies seguras para hogares con niños y bebés dentro de nuestro herbario de ${ALL_PLANTS.length} plantas, junto con la alerta rápida de las ${lethalCount} plantas ornamentales de peligro grave que conviene mantener fuera de casa y patio.`}
+  answerBoxLabel="Guía familiar verificada 2026"
+  answerBoxText={`Este directorio agrupa ${count} plantas seguras para niños (65 también son 100% seguras para perros y gatos, y 9 requieren precaución adicional solo si tienes mascotas). Arriba del listado destacamos las ${lethalCount} especies de peligro grave que representan la mayor urgencia tóxica en jardines familiares.`}
+  member="ninos"
+  mode="safe"
+  plants={safeKidPlants}
+  highRiskAlert={{
+    heading: `Alerta rápida: ${lethalCount} plantas de peligro grave en hogares con niños`,
+    lead: 'Estas especies ornamentales y de exterior contienen toxinas potentes en semillas, hojas o savia. Evítalas en patios y terrazas accesibles a niños pequeños.',
+    plants: lethalForKids,
+  }}
+  sectionHeading={`Listado completo de ${count} plantas seguras para hogares con niños`}
+  sectionLead="Ordenadas alfabéticamente con verificación simultánea para perros y gatos en cada tarjeta para familias multiespecie."
+  faqs={faqs}
+/>

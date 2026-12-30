@@ -2,7 +2,32 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GardenAuditor from '../components/GardenAuditor';
 import { ALL_PLANTS } from '../data/plants';
+import { getHubCount, PET_HUBS } from '../lib/plantSeo';
 import { SITE } from '../config/site';
+
+const hubCards = PET_HUBS.map((hub) => ({
+  ...hub,
+  count: getHubCount(ALL_PLANTS, hub.member, hub.mode),
+}));
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: `${SITE.url}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: 'Auditor de Jardín',
+      item: `${SITE.url}/auditor/`,
+    },
+  ],
+};
 
 const webAppSchema = {
   '@context': 'https://schema.org',
@@ -60,10 +85,10 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title="Auditor de Jardín: 130 Plantas ASPCA | JardínSeguro"
-  description="Panel SaaS interactivo donde convergen el Atlas de 130 plantas ASPCA en 10 categorías y tu Auditor de Jardín en tiempo real para perros, gatos y niños."
+  title="Auditor Gratis de Plantas: Gatos y Perros | JardínSeguro"
+  description="Audita gratis las plantas de tu casa con 130 fichas ASPCA. Detecta especies tóxicas para gatos, perros y niños y cambia cada riesgo por una planta segura."
   hideChrome
-  jsonLd={[webAppSchema, faqSchema]}
+  jsonLd={[breadcrumbSchema, webAppSchema, faqSchema]}
 >
   <GardenAuditor client:load plants={ALL_PLANTS} />
 
@@ -81,6 +106,19 @@ const faqSchema = {
           inventario. El panel calcula un índice de seguridad sobre 100, marca las especies tóxicas o de peligro grave
           y te permite sustituirlas por alternativas 100% no tóxicas con un clic.
         </p>
+      </div>
+
+      <div>
+        <h2 style="font-size: 1.24rem; margin-bottom: 10px;">
+          Listas completas filtradas por mascota y hogar
+        </h2>
+        <div class="hub-quick-nav">
+          {hubCards.map((hub) => (
+            <a href={hub.href} class={`hub-quick-link ${hub.pillClass}`}>
+              {hub.shortLabel} ({hub.count})
+            </a>
+          ))}
+        </div>
       </div>
 
       <div class="faq-list">

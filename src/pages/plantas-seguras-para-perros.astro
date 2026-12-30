@@ -1,0 +1,48 @@
+---
+import FilteredPlantHub from '../components/FilteredPlantHub.astro';
+import { ALL_PLANTS } from '../data/plants';
+import { getFilteredHubPlants } from '../lib/plantSeo';
+
+const safeDogPlants = getFilteredHubPlants(ALL_PLANTS, 'perros', 'safe');
+const count = safeDogPlants.length;
+
+const faqs = [
+  {
+    question: `¿Cuántas plantas seguras para perros recoge esta guía verificada con la ASPCA?`,
+    answer: `Esta guía reúne ${count} especies clasificadas como no tóxicas para perros según el ASPCA Animal Poison Control Center, abarcando plantas de interior, suculentas, palmeras, helechos, aromáticas de cocina y arbustos de patio.`,
+  },
+  {
+    question: '¿Qué plantas aromáticas y de huerto son seguras para perros?',
+    answer:
+      'Especies culinarias como Albahaca, Romero, Tomillo, Cilantro, Eneldo, Salvia Común, Melisa y Hierbabuena son seguras para perros según la ASPCA. En cambio, conviene mantener alejados el Cebollino (Allium), el Orégano y el Laurel de Cocina.',
+  },
+  {
+    question: '¿Qué precauciones conviene mantener en un patio con plantas seguras para perros?',
+    answer:
+      'Evita fertilizantes químicos granulados, pesticidas sistémicos, cebos para caracoles y mantillo de cáscara de cacao. Aunque las plantas no sean tóxicas, ingerir tierra tratada o mucha fibra vegetal puede causar malestar digestivo.',
+  },
+  {
+    question: '¿Cómo verifico todas las plantas de mi casa y patio para mi perro en minutos?',
+    answer:
+      'Abre el Auditor interactivo de JardínSeguro, activa el perfil Perros y selecciona las especies que ya tienes en sala o jardín. Obtendrás un índice de seguridad y botones de sustitución hacia plantas pet-friendly.',
+  },
+] as const;
+---
+
+<FilteredPlantHub
+  title={`${count} Plantas Seguras para Perros (ASPCA 2026) | JardínSeguro`}
+  description={`Listado ASPCA de ${count} plantas seguras y no tóxicas para perros en casa y patio. Consulta luz recomendada, nombres regionales y audita tu jardín gratis.`}
+  canonicalPath="/plantas-seguras-para-perros/"
+  breadcrumbLabel="Plantas seguras para perros"
+  kicker={`🐶 Verificado ASPCA · ${count} especies no tóxicas para perros`}
+  h1={`${count} Plantas Seguras para Perros (Casa y Patio)`}
+  lead={`Explora las ${count} especies no tóxicas para perros de nuestro atlas botánico ASPCA. Incluye palmeras, helechos, suculentas, flores ornamentales y aromáticas de cocina con enlaces a cada ficha de cuidados y luz.`}
+  answerBoxLabel="Resumen verificado ASPCA 2026"
+  answerBoxText={`Las ${count} especies de este directorio están catalogadas como seguras (no tóxicas) para perros por la ASPCA. Entre las más resistentes para interior y jardín destacan Palma Areca, Palma de Salón, Calathea Orbifolia, Helecho de Boston, Cinta o Malamadre, Romero, Albahaca, Olivo y Girasol.`}
+  member="perros"
+  mode="safe"
+  plants={safeDogPlants}
+  sectionHeading={`Listado completo de ${count} plantas no tóxicas para perros`}
+  sectionLead="Ordenadas alfabéticamente con nombre científico, luz recomendada, apodos por país y verificación paralela para gatos y niños."
+  faqs={faqs}
+/>

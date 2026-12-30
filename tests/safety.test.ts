@@ -1,7 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { ALL_PLANTS, ALL_SAFE_PLANTS, ALL_TOXIC_PLANTS, getPlantBySlug } from '../src/data/plants';
 import { getPlantPhoto } from '../src/data/plantImages';
-import { evaluateGarden, getPlantCategory, matchesPlantQuery, PLANT_CATEGORIES } from '../src/lib/safetyEngine';
+import {
+  buildPlantDescription,
+  buildPlantTitle,
+  getFilteredHubPlants,
+  PET_HUBS,
+} from '../src/lib/plantSeo';
+import {
+  evaluateGarden,
+  getPlantCategory,
+  matchesPlantQuery,
+  PLANT_CATEGORIES,
+  SAFETY_RANK,
+} from '../src/lib/safetyEngine';
 
 describe('JardínSeguro Botanical Toxicology Integrity', () => {
   it('contains 130 unique ASPCA-verified plants (65 toxic/caution + 65 safe) across all 10 botanical categories', () => {
@@ -51,5 +63,57 @@ describe('JardínSeguro Botanical Toxicology Integrity', () => {
     const safeAudit = evaluateGarden([calathea], ['perros', 'gatos', 'ninos']);
     expect(safeAudit.overallStatus).toBe('safe');
     expect(safeAudit.scorePercent).toBe(100);
+  });
+
+  it('generates 130 unique SEO titles (28..65 chars) and descriptions (115..158 chars) with ASPCA and Gatos y Perros', () => {
+    const titles = new Set<string>();
+    for (const plant of ALL_PLANTS) {
+      const title = buildPlantTitle(plant);
+      const desc = buildPlantDescription(plant, ALL_PLANTS);
+
+      expect(title.length, `${plant.slug} title "${title}"`).toBeGreaterThanOrEqual(28);
+      expect(title.length, `${plant.slug} title "${title}"`).toBeLessThanOrEqual(65);
+      expect(title, `${plant.slug} title`).toContain('Gatos y Perros');
+      expect(title, `${plant.slug} title`).not.toContain('—');
+      expect(titles.has(title), `duplicate title "${title}"`).toBe(false);
+      titles.add(title);
+
+      expect(desc.length, `${plant.slug} desc "${desc}"`).toBeGreaterThanOrEqual(115);
+      expect(desc.length, `${plant.slug} desc "${desc}"`).toBeLessThanOrEqual(158);
+      expect(desc, `${plant.slug} desc`).toContain('ASPCA');
+      expect(desc.toLowerCase(), `${plant.slug} desc`).toContain('perros');
+      expect(desc.toLowerCase(), `${plant.slug} desc`).toContain('gatos');
+      expect(desc.toLowerCase(), `${plant.slug} desc`).toContain('niños');
+      expect(desc, `${plant.slug} desc`).not.toContain('—');
+      expect(desc, `${plant.slug} desc should not end abruptly`).not.toMatch(/\s+(y|de|en|para|con|o)\.$/i);
+    }
+
+    expect(buildPlantTitle(getPlantBySlug('monstera-costilla-de-adan')!)).toContain('Monstera (Costilla de Adán)');
+    expect(buildPlantTitle(getPlantBySlug('poto-telefono')!)).toContain('Potus');
+    expect(buildPlantTitle(getPlantBySlug('lengua-de-suegra')!)).toContain('Sansevieria');
+  });
+
+  it('filters all 5 pet and child hub lists accurately and orders toxic hubs by severity first', () => {
+    expect(PET_HUBS.length).toBe(5);
+    const safeCats = getFilteredHubPlants(ALL_PLANTS, 'gatos', 'safe');
+    const toxicCats = getFilteredHubPlants(ALL_PLANTS, 'gatos', 'toxic');
+    const safeDogs = getFilteredHubPlants(ALL_PLANTS, 'perros', 'safe');
+    const toxicDogs = getFilteredHubPlants(ALL_PLANTS, 'perros', 'toxic');
+    const safeKids = getFilteredHubPlants(ALL_PLANTS, 'ninos', 'safe');
+
+    expect(safeCats.length + toxicCats.length).toBe(ALL_PLANTS.length);
+    expect(safeDogs.length + toxicDogs.length).toBe(ALL_PLANTS.length);
+    expect(safeKids.length).toBeGreaterThan(65);
+
+    for (let i = 1; i < toxicCats.length; i += 1) {
+      expect(SAFETY_RANK[toxicCats[i - 1].toxicity.gatos]).toBeGreaterThanOrEqual(
+        SAFETY_RANK[toxicCats[i].toxicity.gatos],
+      );
+    }
+    for (let i = 1; i < toxicDogs.length; i += 1) {
+      expect(SAFETY_RANK[toxicDogs[i - 1].toxicity.perros]).toBeGreaterThanOrEqual(
+        SAFETY_RANK[toxicDogs[i].toxicity.perros],
+      );
+    }
   });
 });

@@ -12,6 +12,11 @@ export default defineConfig({
         item.lastmod = new Date().toISOString();
         if (item.url === 'https://jardinseguro.com/' || item.url === 'https://jardinseguro.com/auditor/') {
           item.priority = 1.0;
+        } else if (
+          item.url.includes('/plantas-seguras-para-') ||
+          item.url.includes('/plantas-toxicas-para-')
+        ) {
+          item.priority = 0.9;
         } else if (item.url.includes('/plantas/')) {
           item.priority = 0.85;
         } else {
