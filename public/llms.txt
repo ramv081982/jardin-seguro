@@ -1,0 +1,32 @@
+# JardínSeguro
+
+> Atlas botánico clínico y auditor interactivo gratuito en español sobre toxicidad de plantas domésticas y de jardín para perros, gatos y niños. Incluye 130 fichas verificadas contra la base de datos toxicológica de la ASPCA y el Pet Poison Helpline, con nombres científicos, apodos regionales (España, México, Colombia, Argentina), principios tóxicos, síntomas y reemplazos seguros.
+
+## Ventajas Clave
+- 130 fichas botánicas verificadas con clasificación independiente por especie (perros, gatos y niños: segura, precaución leve, tóxica o peligro grave/letal).
+- Auditor interactivo gratuito de jardín en tiempo real (sin registro) para evaluar todas las plantas de un hogar al mismo tiempo.
+- Cada ficha tóxica propone alternativas botánicas visualmente similares y 100% seguras para mascotas.
+
+## Herramientas Interactivas y Atlas
+- [Inicio JardínSeguro](https://jardinseguro.com/): Buscador instantáneo de plantas tóxicas y seguras por nombre común, científico o apodo regional.
+- [Auditor Gratis de Plantas para Mascotas y Niños](https://jardinseguro.com/auditor/): Panel interactivo con las 130 plantas en 10 categorías botánicas para calcular el riesgo real de tu hogar.
+- [Atlas Completo de 130 Plantas](https://jardinseguro.com/plantas/): Directorio filtrable y listado alfabético estático de las 130 especies verificadas.
+- [Protocolo de Urgencias Veterinarias](https://jardinseguro.com/urgencias/): Qué hacer en los primeros minutos tras una ingestión y teléfonos oficiales de toxicología en EE. UU., España y Latinoamérica.
+- [Seguridad en Jardines y Exteriores](https://jardinseguro.com/seguridad-exterior/)
+
+## Listas Filtradas ASPCA por Perfil del Hogar
+- [65 Plantas Seguras para Gatos (ASPCA)](https://jardinseguro.com/plantas-seguras-para-gatos/): Plantas no tóxicas para hogares con gatos.
+- [65 Plantas Tóxicas y Letales para Gatos (ASPCA)](https://jardinseguro.com/plantas-toxicas-para-gatos/): Ordenadas por gravedad (9 de peligro grave, incluyendo lirios Lilium y Hemerocallis) con reemplazos seguros.
+- [65 Plantas Seguras para Perros (ASPCA)](https://jardinseguro.com/plantas-seguras-para-perros/): Plantas no tóxicas de interior y exterior para perros.
+- [65 Plantas Tóxicas y Letales para Perros (ASPCA)](https://jardinseguro.com/plantas-toxicas-para-perros/): Ordenadas por riesgo (7 de peligro grave, incluyendo palma sagú Cycas revoluta y adelfa) con reemplazos seguros.
+- [74 Plantas Seguras para Niños (ASPCA)](https://jardinseguro.com/plantas-seguras-para-ninos/): Especies seguras para hogares con niños y alerta prioritaria de 6 plantas de peligro grave.
+
+## Guías Clínicas Destacadas
+- [15 Plantas de Interior 100% Seguras para Gatos y Perros](https://jardinseguro.com/guias/plantas-de-interior-seguras-para-gatos/)
+- [12 Plantas Tóxicas Comunes en Casa para Perros y Sus Reemplazos](https://jardinseguro.com/guias/plantas-toxicas-comunes-en-casa-para-perros/)
+- [¿Mi gato lamió polen de lirio? Protocolo ASPCA](https://jardinseguro.com/guias/que-hacer-si-mi-gato-lamio-lirio/)
+
+## Metodología e Índice Completo
+- [Metodología Clínica y Fuentes ASPCA](https://jardinseguro.com/metodologia/)
+- [Acerca de JardínSeguro](https://jardinseguro.com/acerca/)
+- [Sitemap XML Completo (149 URLs)](https://jardinseguro.com/sitemap-index.xml)
