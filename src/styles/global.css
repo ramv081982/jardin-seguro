@@ -47,6 +47,7 @@ body {
   color: var(--ink);
   font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
   line-height: 1.6;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -387,6 +388,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  max-width: 100%;
   transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
 }
 
@@ -400,7 +403,9 @@ a {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 10px;
+  min-width: 0;
 }
 
 .plant-sci {
@@ -408,6 +413,7 @@ a {
   font-size: 0.78rem;
   color: var(--ink-muted);
   font-style: italic;
+  overflow-wrap: anywhere;
 }
 
 .species-row {
@@ -609,7 +615,7 @@ a {
   .auditor-shell,
   .herb-grid-3,
   .herb-footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .auditor-report {
     position: static;
@@ -622,7 +628,7 @@ a {
   }
   .herb-grid-2,
   .auditor-catalog-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1968,6 +1974,6 @@ a {
 @media (max-width: 600px) {
   .hub-strip-grid,
   .hub-strip-grid.is-four {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
