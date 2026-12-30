@@ -201,11 +201,11 @@ export default function PlantAtlasExplorer({ plants }: PlantAtlasExplorerProps) 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '11px', minWidth: 0 }}>
                     <BotanicalPlateSvg plant={plant} size={44} />
                     <div style={{ minWidth: 0 }}>
-                      <h3 style={{ fontSize: '1.08rem', marginBottom: '2px' }}>
+                      <h2 style={{ fontSize: '1.08rem', marginBottom: '2px' }}>
                         <a href={`/plantas/${plant.slug}/`} className="plant-title-link">
                           {plant.commonName}
                         </a>
-                      </h3>
+                      </h2>
                       <span className="plant-sci mono">{plant.scientificName}</span>
                     </div>
                   </div>

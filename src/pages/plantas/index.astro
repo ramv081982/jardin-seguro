@@ -2,10 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PlantAtlasExplorer from '../../components/PlantAtlasExplorer';
 import { ALL_PLANTS } from '../../data/plants';
+
+const sortedPlants = [...ALL_PLANTS].sort((a, b) =>
+  a.commonName.localeCompare(b.commonName, 'es', { sensitivity: 'base' }),
+);
 ---
 
 <BaseLayout
-  title={`Atlas de ${ALL_PLANTS.length} Plantas Seguras y Tóxicas para Mascotas y Niños | JardínSeguro`}
+  title={`Atlas de ${ALL_PLANTS.length} Plantas Seguras y Tóxicas | JardínSeguro`}
   description={`Explora y filtra ${ALL_PLANTS.length} plantas de interior y exterior por toxicidad en perros, gatos y niños. Incluye nombres científicos, apodos regionales y fuentes ASPCA.`}
 >
   <section class="herb-hero" style="padding-bottom: 24px;">
@@ -24,6 +28,34 @@ import { ALL_PLANTS } from '../../data/plants';
   <section class="herb-section" style="padding-top: 12px;">
     <div class="herb-container">
       <PlantAtlasExplorer client:load plants={ALL_PLANTS} />
+    </div>
+  </section>
+
+  <section class="herb-section herb-section-alt" aria-labelledby="indice-az-titulo">
+    <div class="herb-container">
+      <span class="herb-kicker" style="margin-bottom: 10px;">Directorio Botánico Completo</span>
+      <h2 id="indice-az-titulo" style="font-size: clamp(1.35rem, 2.3vw, 1.8rem); margin-bottom: 8px;">
+        Índice completo A–Z de las {sortedPlants.length} plantas verificadas
+      </h2>
+      <p style="margin: 0 0 16px; font-size: 0.92rem; color: var(--ink-muted); max-width: 66ch;">
+        Acceso directo en orden alfabético a todas las fichas toxicológicas del herbario para perros, gatos y niños.
+      </p>
+
+      <details class="plant-directory-details">
+        <summary class="plant-directory-summary">
+          Ver directorio alfabético completo ({sortedPlants.length} fichas botánicas)
+        </summary>
+        <ul class="plant-directory-grid">
+          {sortedPlants.map((p) => (
+            <li>
+              <a href={`/plantas/${p.slug}/`} class="plant-directory-link">
+                <span class="plant-directory-name">{p.commonName}</span>
+                <span class="plant-directory-sci mono">{p.scientificName}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   </section>
 </BaseLayout>

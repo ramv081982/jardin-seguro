@@ -282,7 +282,7 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
           </header>
 
           {/* WORKSPACE CANVAS */}
-          <main className="js-canvas">
+          <div className="js-canvas">
             {/* 1. DARK BOTANICAL HERO BANNER + LIVE CIRCULAR SAFETY GAUGE */}
             <section className="js-hero-card">
               <div>
@@ -640,7 +640,7 @@ export default function GardenAuditor({ plants }: GardenAuditorProps) {
                 </div>
               </aside>
             </section>
-          </main>
+          </div>
         </div>
       </div>
     </div>

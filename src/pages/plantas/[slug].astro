@@ -22,6 +22,42 @@ const worst = getWorstSafetyForHousehold(plant, ['perros', 'gatos', 'ninos']);
 const alternatives = getPlantsBySlugs(plant.safeAlternatives);
 const photo = getPlantPhoto(plant.slug);
 
+const shortCommonName = plant.commonName.replace(/\s*\([^)]*\)\s*/g, '').trim();
+
+function buildPlantTitle(commonName: string, shortName: string): string {
+  const candidates = [
+    `${commonName}: ¿Tóxica para Mascotas? | JardínSeguro`,
+    `${commonName} y Mascotas | JardínSeguro`,
+    `${shortName}: ¿Tóxica para Mascotas? | JardínSeguro`,
+    `${shortName} y Mascotas | JardínSeguro`,
+    `${shortName} | JardínSeguro`,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length <= 65) return candidate;
+  }
+  return `${shortName.slice(0, 49).trim()} | JardínSeguro`;
+}
+
+function buildPlantDescription(p: PlantProfile, shortName: string): string {
+  const statusSummary = `Perros: ${SAFETY_LABELS[p.toxicity.perros]}, Gatos: ${SAFETY_LABELS[p.toxicity.gatos]}, Niños: ${SAFETY_LABELS[p.toxicity.ninos]}.`;
+  const candidates = [
+    `${p.commonName} (${p.scientificName}): ${statusSummary} Síntomas, primeros auxilios y reemplazos seguros.`,
+    `${shortName} (${p.scientificName}): ${statusSummary} Síntomas, primeros auxilios y reemplazos seguros.`,
+    `${shortName} (${p.scientificName}): ${statusSummary} Síntomas y alternativas seguras.`,
+    `${shortName}: ${statusSummary} Síntomas, primeros auxilios y alternativas seguras.`,
+  ];
+  for (const candidate of candidates) {
+    if (candidate.length <= 158) return candidate;
+  }
+  const fallback = candidates[candidates.length - 1];
+  const cut = fallback.slice(0, 156);
+  const lastSpace = cut.lastIndexOf(' ');
+  return `${(lastSpace > 0 ? cut.slice(0, lastSpace) : cut).trim()}.`;
+}
+
+const pageTitle = buildPlantTitle(plant.commonName, shortCommonName);
+const pageDescription = buildPlantDescription(plant, shortCommonName);
+
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -47,8 +83,8 @@ const faqSchema = {
 ---
 
 <BaseLayout
-  title={`¿Es tóxica ${plant.commonName} (${plant.scientificName}) para perros, gatos y niños? | JardínSeguro`}
-  description={`${plant.commonName} (${plant.scientificName}): Perros (${SAFETY_LABELS[plant.toxicity.perros]}), Gatos (${SAFETY_LABELS[plant.toxicity.gatos]}), Niños (${SAFETY_LABELS[plant.toxicity.ninos]}). Síntomas, primeros auxilios y reemplazos seguros.`}
+  title={pageTitle}
+  description={pageDescription}
   jsonLd={faqSchema}
 >
   <section class="herb-hero" style="padding-bottom: 24px;">

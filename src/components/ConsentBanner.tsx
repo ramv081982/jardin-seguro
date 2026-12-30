@@ -33,11 +33,11 @@ export default function ConsentBanner() {
 
   return (
     <div className="js-consent-bar" role="dialog" aria-label="Preferencias de privacidad">
-      <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--ink)' }}>
-        Usamos almacenamiento local para guardar tu lista de plantas y cookies técnicas/publicitarias para mantener
-        JardínSeguro gratuito. <a href="/privacidad/">Política de Privacidad</a>.
+      <p className="js-consent-text">
+        Guardamos tu lista en tu navegador y usamos cookies técnicas y publicitarias para mantener JardínSeguro
+        gratuito. <a href="/privacidad/">Privacidad</a>.
       </p>
-      <div style={{ display: 'flex', gap: '8px', flexShrink: 0, flexWrap: 'wrap' }}>
+      <div className="js-consent-actions">
         <button type="button" className="btn-linen btn-sm" onClick={() => choose('essential')}>
           Solo esenciales
         </button>

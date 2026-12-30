@@ -117,6 +117,8 @@ a {
   align-items: center;
   gap: 10px;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .herb-brand-text {
@@ -133,16 +135,17 @@ a {
 .herb-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .herb-links a {
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--ink-muted);
-  padding: 7px 13px;
+  padding: 7px 11px;
   border-radius: 999px;
+  white-space: nowrap;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
 
@@ -156,6 +159,11 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+}
+
+.herb-nav-actions .btn-clay {
+  white-space: nowrap;
 }
 
 .herb-menu-toggle {
@@ -536,10 +544,14 @@ a {
   border-bottom: 1px solid rgba(250, 248, 243, 0.14);
 }
 
-.herb-footer h4 {
+.herb-footer-heading {
+  font-family: 'Fraunces', Georgia, serif;
   color: #FAF8F3;
   font-size: 0.96rem;
-  margin-bottom: 12px;
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
 }
 
 .herb-footer ul {
@@ -573,18 +585,6 @@ a {
 
 /* --- Responsive --- */
 @media (max-width: 980px) {
-  .herb-hero-grid,
-  .auditor-shell,
-  .herb-grid-3,
-  .herb-footer-grid {
-    grid-template-columns: 1fr;
-  }
-  .auditor-report {
-    position: static;
-  }
-}
-
-@media (max-width: 760px) {
   .herb-links {
     display: none;
     position: absolute;
@@ -605,6 +605,18 @@ a {
   .herb-menu-toggle {
     display: inline-flex;
   }
+  .herb-hero-grid,
+  .auditor-shell,
+  .herb-grid-3,
+  .herb-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .auditor-report {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
   .herb-nav-actions .btn-clay {
     display: none;
   }
@@ -1337,6 +1349,48 @@ a {
   box-shadow: 0 18px 40px rgba(23, 41, 32, 0.16);
 }
 
+.js-consent-text {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--ink);
+  flex: 1 1 320px;
+}
+
+.js-consent-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .js-consent-bar {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    max-width: 420px;
+    padding: 12px 14px;
+    gap: 8px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+  }
+  .js-consent-text {
+    font-size: 0.78rem;
+    line-height: 1.38;
+    flex: 1 1 auto;
+  }
+  .js-consent-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .js-consent-actions .btn-sm {
+    padding: 6px 12px;
+    font-size: 0.76rem;
+  }
+}
+
 /* --- Real Botanical Plant Photographs --- */
 .dossier-photo-frame {
   margin: 0;
@@ -1679,4 +1733,80 @@ a {
   margin: 0;
   font-size: 0.9rem;
   color: var(--ink-muted);
+}
+
+/* --- Complete Static A-Z Plant Directory (/plantas/) --- */
+.plant-directory-details {
+  background: var(--linen);
+  border: 1px solid var(--sage-line);
+  border-radius: 18px;
+  padding: 14px 18px;
+}
+
+.plant-directory-summary {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--forest);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.plant-directory-summary::-webkit-details-marker {
+  display: none;
+}
+
+.plant-directory-summary::after {
+  content: '+';
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.05rem;
+  color: var(--clay);
+  flex-shrink: 0;
+}
+
+.plant-directory-details[open] .plant-directory-summary::after {
+  content: '−';
+}
+
+.plant-directory-grid {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--sage-line);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 8px 14px;
+}
+
+.plant-directory-link {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--sage-line);
+  text-decoration: none;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.plant-directory-link:hover {
+  border-color: var(--forest);
+  background: #F6FBF7;
+}
+
+.plant-directory-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1.3;
+}
+
+.plant-directory-sci {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-style: italic;
+  line-height: 1.35;
 }
